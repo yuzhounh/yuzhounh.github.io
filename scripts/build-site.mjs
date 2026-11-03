@@ -11,7 +11,7 @@ for (const path of [output, staging]) {
   const info = await lstat(path).catch(() => null);
   if (info?.isSymbolicLink()) throw new Error(`Refusing linked output: ${path}`);
 }
-const files = execFileSync('git', ['ls-files', '-z', '--', 'index.html', 'assets', 'PDF'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+const files = execFileSync('git', ['ls-files', '-z', '--', 'index.html', 'i18n.js', 'assets', 'PDF'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
 if (!files.includes('index.html')) throw new Error('Missing tracked homepage');
 await rm(staging, { recursive: true, force: true });
 await mkdir(staging);

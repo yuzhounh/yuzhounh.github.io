@@ -932,6 +932,40 @@
             }
         }
     </style>
+    <style>
+        .lang-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            border: 1px solid var(--color-border);
+            background: var(--color-item-bg);
+            color: var(--color-text-muted);
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0;
+            flex-shrink: 0;
+            user-select: none;
+        }
+        .lang-toggle-btn:hover {
+            background: var(--color-item-hover);
+            color: var(--color-accent);
+            border-color: var(--color-accent);
+        }
+        .lang-toggle-text {
+            font-size: 0.82rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .lang-select{border:1px solid #d0d7de;background:transparent;color:inherit;border-radius:999px;padding:0 10px;height:32px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;}
+        .lang-select:hover{border-color:#0969da;color:#0969da;}
+        .lang-select-drawer{font:inherit;font-size:13px;padding:6px 10px;border-radius:10px;border:1px solid #d0d7de;background:transparent;color:inherit;cursor:pointer;}
+        .lang-select-drawer:hover{border-color:#0969da;color:#0969da;}
+    </style>
 </head>
 <body>
     <div class="page-wrapper">
@@ -943,6 +977,9 @@
                         <p class="header-subtitle">Associate Professor · Xinyang Normal University</p>
                     </div>
                     <div class="header-actions">
+                        <button type="button" class="lang-toggle-btn" id="lang-toggle" aria-label="Toggle language" title="Toggle language (L)">
+                            <span class="lang-toggle-text">中</span>
+                        </button>
                         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
                             <i class="fas fa-moon"></i>
                         </button>
@@ -1685,6 +1722,12 @@
         </nav>
         <div class="drawer-footer">
             <div class="drawer-theme-row">
+                <span class="drawer-theme-label">Language</span>
+                <button type="button" class="lang-toggle-btn" id="drawer-lang-toggle" aria-label="Toggle language" title="Toggle language (L)">
+                    <span class="lang-toggle-text">中</span>
+                </button>
+            </div>
+            <div class="drawer-theme-row">
                 <span class="drawer-theme-label">Theme</span>
                 <button class="theme-toggle" id="drawer-theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
                     <i class="fas fa-moon"></i>
@@ -2017,5 +2060,6 @@
         if (document.getElementById('tab-vibes').classList.contains('active')) loadVibeIconsOnce();
     })();
     </script>
+    <script src="i18n.js?v=20261031-1"></script>
 </body>
 </html>
