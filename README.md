@@ -1,5 +1,7 @@
 # Jing Wang - Academic Homepage
 
+[简体中文](README.md) · [English](README.en.md)
+
 This repository contains Jing Wang's academic homepage: <https://yuzhounh.github.io/>.
 
 The homepage includes three tabs:
