@@ -88,8 +88,8 @@
         <h2>新数据盘与名称搜索</h2>
         <ul>
           <li>文件名查询使用本机 Everything 的共享索引；Everything 客户端需保持后台运行，可隐藏其窗口和托盘。仅运行 Everything 服务不能替代查询客户端。退出 File Search 不会退出 Everything。</li>
-          <li>用空格或 <code>AND</code> 连接多个关键词，名称须包含每个词，顺序不限。<code>OR</code> 表示至少满足一项，<code>NOT</code> 排除后面的词或分组。优先级从高到低为 <code>NOT</code>、<code>AND</code>、<code>OR</code>，可用括号分组，例如 <code>深度学习 AND (课程大纲 OR 教学大纲) NOT 实验</code>。</li>
-          <li>用双引号搜索连续文字，例如 <code>"深度学习 课程大纲"</code> 要求两个词之间有实际空格。引号内的空格、括号和 <code>AND</code> 等按字面匹配。布尔语法用于名称，正文仍按原输入匹配连续文字。</li>
+          <li>用空格或 <code>AND</code> 连接多个关键词，名称须包含每个词，顺序不限。<code>OR</code> 表示至少满足一项，<code>NOT</code> 排除后面的词或分组。优先级从高到低为 <code>NOT</code>、<code>AND</code>、<code>OR</code>，可用括号分组。例如 <code>旅行 AND (行程 OR 订单) AND NOT 旧版</code> 能找到 <code>旅行行程.pdf</code> 和 <code>旅行订单.pdf</code>，并排除 <code>旅行行程_旧版.pdf</code>。</li>
+          <li>用双引号搜索连续文字。例如 <code>"旅行计划 2026"</code> 能找到 <code>旅行计划 2026.pdf</code>，中间用下划线的 <code>旅行计划_2026.pdf</code> 不会匹配。引号内的空格、括号和 <code>AND</code> 等按字面匹配。布尔语法用于名称，正文仍按原输入匹配连续文字。</li>
           <li>“设置 → 常规 → 新磁盘”中的“自动纳入新数据盘”和“包括可移动盘”管理新盘默认行为，点击底部“应用”或“确定”时与 Everything 的自动纳入选项一并保存。系统盘不自动纳入；新盘只开启名称收录，继续应用现有排除规则，不自动开启内容检索。</li>
           <li>固定／可移动类型以 Windows 报告为准，部分 USB 硬盘会被报告为固定数据盘。已有磁盘的明确加入或排除规则继续保留。</li>
           <li>原来的文档目录、类型、系统目录和开发缓存过滤迁为列表规则；手动加入可以覆盖旧过滤，移除对应规则后按其余规则计算。</li>
