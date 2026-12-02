@@ -47,15 +47,14 @@ a:hover { text-decoration-thickness: .14em; }
 .page-heading {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
   gap: .8rem;
 }
-.page-heading img { margin-block-start: .15rem; }
 h1, h2 { margin: 0; line-height: 1.25; }
 h1 { font-size: clamp(1.4rem, 1.19rem + 1vw, 2rem); overflow-wrap: anywhere; }
 .heading-context { color: var(--muted); font-weight: 550; }
 h2 { font-size: 1.35rem; }
-.masthead p { margin: .3rem 0 0; color: var(--muted); line-height: 1.5; }
+.masthead p { margin: .55rem 0 0; color: var(--muted); line-height: 1.5; }
 .guide-layout {
   display: grid;
   grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
