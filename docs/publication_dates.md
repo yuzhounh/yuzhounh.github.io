@@ -5,6 +5,7 @@
 ## 日期口径
 
 - Published 采用正式期刊卷期／论文集出版时间；Online 记录在线发表、网络出版或数据库公开日期，保留来源中的时间口径。
+- 2026-12-08 新增的脑连接融合合作论文采用 Published 2027-03（第 365 卷出版年月）与 Online 2026-12-04。ScienceDirect 出版历史另记 Version of Record 2026-12-08，留作来源记录。2027-03 属于出版年月，页面不将其标为 Issue，也不单列 Version of Record。来源为 https://www.sciencedirect.com/science/article/pii/S0925492726002763 及 https://api.crossref.org/works/10.1016/j.pscychresns.2026.112411 。
 - 以出版社页面、正式 PDF 或出版元数据为依据；不将收稿、接受、下载、文件更新、会议举办或平台迁移上线日期替代出版日期。
 - 日期仅显示核实到的精度。仅核实到年份的记录保留年份，年月记录不补造日期。
 - 电子期刊只有一个明确的正式发表日期时只显示 Published，不重复生成相同的 Online 日期。
