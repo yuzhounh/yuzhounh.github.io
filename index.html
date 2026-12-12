@@ -980,7 +980,7 @@
                         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
                             <i class="fas fa-moon"></i>
                         </button>
-                        <button class="hamburger" id="hamburger" aria-label="Toggle menu" title="Toggle navigation menu">
+                        <button class="hamburger" id="hamburger" aria-controls="drawer-panel" aria-expanded="false" aria-label="Toggle menu" title="Toggle navigation menu">
                             <span></span>
                             <span></span>
                             <span></span>
@@ -1687,7 +1687,7 @@
 
     <!-- Mobile Drawer Overlay & Panel -->
     <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
-    <aside class="drawer-panel" id="drawer-panel" aria-label="Mobile Navigation" aria-hidden="true">
+    <aside class="drawer-panel" id="drawer-panel" role="dialog" aria-modal="true" inert aria-label="Mobile Navigation" aria-hidden="true">
         <div class="drawer-header">
             <div class="drawer-brand">
                 <span class="drawer-brand-name">Jing Wang</span>
@@ -1735,6 +1735,7 @@
         var themeToggleBtn = document.getElementById('theme-toggle');
         var drawerOverlay = document.getElementById('drawer-overlay');
         var drawerPanel = document.getElementById('drawer-panel');
+        var page = document.querySelector('.page-wrapper');
         var drawerClose = document.getElementById('drawer-close');
         var drawerItems = document.querySelectorAll('.drawer-nav-item');
         var drawerThemeToggle = document.getElementById('drawer-theme-toggle');
@@ -1823,16 +1824,26 @@
                 drawerOverlay.setAttribute('aria-hidden', 'false');
             }
             if (drawerPanel) {
+                drawerPanel.inert = false;
                 drawerPanel.classList.add('active');
                 drawerPanel.setAttribute('aria-hidden', 'false');
             }
             if (hamburger) {
                 hamburger.classList.add('active');
+                hamburger.setAttribute('aria-expanded', 'true');
             }
+            page.inert = true;
+            drawerClose.focus({ preventScroll: true });
             document.body.style.overflow = 'hidden';
         }
 
         function closeDrawer() {
+            if (!drawerPanel.classList.contains('active')) return;
+            page.inert = false;
+            hamburger.setAttribute('aria-expanded', 'false');
+            var trigger = hamburger.getClientRects().length ? hamburger : tabs.querySelector('[aria-selected="true"]');
+            if (trigger) trigger.focus({ preventScroll: true });
+            drawerPanel.inert = true;
             if (drawerOverlay) {
                 drawerOverlay.classList.remove('active');
                 drawerOverlay.setAttribute('aria-hidden', 'true');
