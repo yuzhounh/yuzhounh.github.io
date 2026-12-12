@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jing Wang - Homepage</title>
-    <meta name="description" content="Homepage of Jing Wang — Associate Professor at Xinyang Normal University. Research in Parkinson's Disease, Neuroimaging, and Machine Learning.">
+    <title data-zh="王敬的个人主页">Jing Wang - Homepage</title>
+    <meta name="description" data-zh="信阳师范大学副教授王敬的个人主页。研究方向包括帕金森病、神经影像学和机器学习。" content="Homepage of Jing Wang — Associate Professor at Xinyang Normal University. Research in Parkinson's Disease, Neuroimaging, and Machine Learning.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         (function() {
-            var savedTheme = localStorage.getItem('theme');
+            var savedTheme;
+            try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage may be disabled. */ }
             var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
             if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
                 document.documentElement.setAttribute('data-theme', 'dark');
@@ -961,10 +962,6 @@
             font-weight: 800;
             line-height: 1;
         }
-        .lang-select{border:1px solid #d0d7de;background:transparent;color:inherit;border-radius:999px;padding:0 10px;height:32px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-appearance:none;appearance:none;}
-        .lang-select:hover{border-color:#0969da;color:#0969da;}
-        .lang-select-drawer{font:inherit;font-size:13px;padding:6px 10px;border-radius:10px;border:1px solid #d0d7de;background:transparent;color:inherit;cursor:pointer;}
-        .lang-select-drawer:hover{border-color:#0969da;color:#0969da;}
     </style>
 </head>
 <body>
@@ -974,10 +971,10 @@
                 <div class="header-top">
                     <div class="header-text">
                         <h1>Jing Wang</h1>
-                        <p class="header-subtitle">Associate Professor · Xinyang Normal University</p>
+                        <p class="header-subtitle" data-zh="副教授 · 信阳师范大学">Associate Professor · Xinyang Normal University</p>
                     </div>
                     <div class="header-actions">
-                        <button type="button" class="lang-toggle-btn" id="lang-toggle" aria-label="Toggle language" title="Toggle language (L)">
+                        <button type="button" class="lang-toggle-btn" id="lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">
                             <span class="lang-toggle-text">中</span>
                         </button>
                         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
@@ -1002,12 +999,12 @@
                 <section>
                     <h2>Basic Information</h2>
                     <div class="profile-info">
-                            <p><strong>Research Interests:</strong> Parkinson's Disease, Neuroimaging, Machine Learning</p>
+                            <p><strong>Research Interests:</strong> <span data-zh="帕金森病、神经影像学、机器学习">Parkinson's Disease, Neuroimaging, Machine Learning</span></p>
                             <p><strong><i class="fas fa-envelope"></i> Email:</strong> wangjing@xynu.edu.cn</p>
                             <div class="social-links">
                                 <a href="http://cit.xynu.edu.cn/info/1009/2902.htm" target="_blank"><i class="fas fa-university"></i> XYNU</a>
                                 <a href="https://orcid.org/0000-0002-3286-073X" target="_blank"><i class="fab fa-orcid"></i> ORCID</a>
-                                <a href="https://github.com/yuzhounh" target="_blank"><i class="fab fa-github"></i> Github</a>
+                                <a href="https://github.com/yuzhounh" target="_blank"><i class="fab fa-github"></i> GitHub</a>
                                 <a href="https://scholar.google.com/citations?user=iGfueaYAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
                             </div>
                     </div>
@@ -1016,24 +1013,24 @@
                 <section>
                     <h2>Education and Work Experience</h2>
                     <div class="experience-item">
-                        <div class="experience-title">2025/12 - Present: Associate Professor</div>
-                        <div class="experience-institution">School of Computer and Information Technology, Xinyang Normal University</div>
+                        <div class="experience-title" data-zh="2025年12月至今 · 副教授">2025/12 - Present: Associate Professor</div>
+                        <div class="experience-institution" data-zh="信阳师范大学计算机与信息技术学院">School of Computer and Information Technology, Xinyang Normal University</div>
                     </div>
                     <div class="experience-item">
-                        <div class="experience-title">2018/11 - 2025/12: Lecturer</div>
-                        <div class="experience-institution">School of Computer and Information Technology, Xinyang Normal University</div>
+                        <div class="experience-title" data-zh="2018年11月至2025年12月 · 讲师">2018/11 - 2025/12: Lecturer</div>
+                        <div class="experience-institution" data-zh="信阳师范大学计算机与信息技术学院">School of Computer and Information Technology, Xinyang Normal University</div>
                     </div>
                     <div class="experience-item">
-                        <div class="experience-title">2010/09 - 2018/06: Ph.D. in Biomedical Engineering</div>
-                        <div class="experience-institution">School of Biological Science and Medical Engineering, Southeast University</div>
+                        <div class="experience-title" data-zh="2010年9月至2018年6月 · 生物医学工程博士">2010/09 - 2018/06: Ph.D. in Biomedical Engineering</div>
+                        <div class="experience-institution" data-zh="东南大学生物科学与医学工程学院">School of Biological Science and Medical Engineering, Southeast University</div>
                     </div>
                     <div class="experience-item">
-                        <div class="experience-title">2012/09 - 2013/09: Visiting Student</div>
-                        <div class="experience-institution">State Key Laboratory of Cognitive Neuroscience and Learning, Beijing Normal University</div>
+                        <div class="experience-title" data-zh="2012年9月至2013年9月 · 访问学生">2012/09 - 2013/09: Visiting Student</div>
+                        <div class="experience-institution" data-zh="北京师范大学认知神经科学与学习国家重点实验室">State Key Laboratory of Cognitive Neuroscience and Learning, Beijing Normal University</div>
                     </div>
                     <div class="experience-item">
-                        <div class="experience-title">2006/09 - 2010/06: B.S. in Biomedical Engineering</div>
-                        <div class="experience-institution">School of Biological Science and Medical Engineering, Southeast University</div>
+                        <div class="experience-title" data-zh="2006年9月至2010年6月 · 生物医学工程学士">2006/09 - 2010/06: B.S. in Biomedical Engineering</div>
+                        <div class="experience-institution" data-zh="东南大学生物科学与医学工程学院">School of Biological Science and Medical Engineering, Southeast University</div>
                     </div>
                 </section>
 
@@ -1042,45 +1039,45 @@
                     <div class="students-list">
                         <div class="student-card">
                             <div class="student-details">
-                                <span class="student-name">Yunjie Jin</span>
+                                <span class="student-name" data-zh="金韵捷">Yunjie Jin</span>
                                 <span class="student-email">jinyunjie@xynu.edu.cn</span>
                             </div>
-                            <span class="student-period">2026/09 - Present</span>
+                            <span class="student-period" data-zh="2026年9月至今">2026/09 - Present</span>
                         </div>
                         <div class="student-card">
                             <div class="student-details">
-                                <span class="student-name">Kunpeng Xia</span>
+                                <span class="student-name" data-zh="夏坤鹏">Kunpeng Xia</span>
                                 <span class="student-email">xiakunpeng@xynu.edu.cn</span>
                             </div>
-                            <span class="student-period">2025/09 - Present</span>
+                            <span class="student-period" data-zh="2025年9月至今">2025/09 - Present</span>
                         </div>
                         <div class="student-card">
                             <div class="student-details">
-                                <span class="student-name">Yanfang Chen</span>
+                                <span class="student-name" data-zh="陈艳芳">Yanfang Chen</span>
                                 <span class="student-email">chenyanfang@xynu.edu.cn</span>
                             </div>
-                            <span class="student-period">2024/09 - Present</span>
+                            <span class="student-period" data-zh="2024年9月至今">2024/09 - Present</span>
                         </div>
                         <div class="student-card">
                             <div class="student-details">
-                                <span class="student-name">Hang Hu</span>
+                                <span class="student-name" data-zh="胡航">Hang Hu</span>
                                 <span class="student-email">huhang@xynu.edu.cn</span>
                             </div>
-                            <span class="student-period">2024/09 - Present</span>
+                            <span class="student-period" data-zh="2024年9月至今">2024/09 - Present</span>
                         </div>
                         <div class="student-card">
                             <div class="student-details">
-                                <span class="student-name">Pengwei Wang</span>
+                                <span class="student-name" data-zh="王朋威">Pengwei Wang</span>
                                 <span class="student-email">wangpw@xynu.edu.cn</span>
                             </div>
-                            <span class="student-period">2023/09 - 2026/06</span>
+                            <span class="student-period" data-zh="2023年9月至2026年6月">2023/09 - 2026/06</span>
                         </div>
                         <div class="student-card">
                             <div class="student-details">
-                                <span class="student-name">Bao Zhang</span>
+                                <span class="student-name" data-zh="张宝">Bao Zhang</span>
                                 <span class="student-email">1418988908@qq.com</span>
                             </div>
-                            <span class="student-period">2019/09 - 2022/06</span>
+                            <span class="student-period" data-zh="2019年9月至2022年6月">2019/09 - 2022/06</span>
                         </div>
                     </div>
                 </section>
@@ -1092,7 +1089,7 @@
 
                     <div class="year-header">2027</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://doi.org/10.1016/j.pscychresns.2026.112411" target="_blank">Dynamic fusion of multi-pattern brain connectivity and community structures for multi-class classification of normal cognition, mild cognitive impairment, and Alzheimer’s disease</a></div>
+                        <div class="publication-title" lang="en"><a href="https://doi.org/10.1016/j.pscychresns.2026.112411" target="_blank">Dynamic fusion of multi-pattern brain connectivity and community structures for multi-class classification of normal cognition, mild cognitive impairment, and Alzheimer’s disease</a></div>
                         <div class="publication-authors">Zhanbo Wu, Hongfang Han, Huiyang Wang, Lingyu Gu, Xingliang Xiong, Jing Wang, Wanjun Yu, Songwen Pei</div>
                         <div class="publication-venue">Psychiatry Research: Neuroimaging, 2027, 365: 112411.</div>
                         <div class="publication-dates">
@@ -1104,7 +1101,7 @@
 
                     <div class="year-header">2026</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.medrxiv.org/content/10.64898/2026.11.30.26369257v1" target="_blank">Incremental value of routine blood markers for cognitive screening in Parkinson’s disease: a cross-cohort evaluation</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.medrxiv.org/content/10.64898/2026.11.30.26369257v1" target="_blank">Incremental value of routine blood markers for cognitive screening in Parkinson’s disease: a cross-cohort evaluation</a></div>
                         <div class="publication-authors">Jing Wang, Yanfang Chen, Kunpeng Xia</div>
                         <div class="publication-venue">medRxiv, 2026. Preprint, version 1.</div>
                         <div class="publication-dates">
@@ -1117,7 +1114,7 @@
 
                     <div class="year-header">2025</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1687925/full" target="_blank">Diagnostic classification of mild cognitive impairment in Parkinson's disease using subject-level stratified machine-learning analysis</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1687925/full" target="_blank">Diagnostic classification of mild cognitive impairment in Parkinson's disease using subject-level stratified machine-learning analysis</a></div>
                         <div class="publication-authors">Jing Wang, Yanfang Chen, Xiao Xie, Pengwei Wang, Hang Hu, Hongfang Han, Lihan Wang, Li Zhang</div>
                         <div class="publication-venue">Frontiers in Aging Neuroscience, 2025, 17: 1687925.</div>
                         <div class="publication-dates">
@@ -1128,7 +1125,7 @@
                         <a href="https://www.frontiersin.org/api/v4/articles/1687925/file/Data_Sheet_1.pdf/1687925_data-sheet_1/1" class="resource-link-inline" target="_blank">Supplementary materials</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.2097-583X.2025.03.007" target="_blank">基于贝叶斯优化的支持向量回归预测帕金森病严重程度研究</a></div>
+                        <div class="publication-title" lang="zh-CN"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.2097-583X.2025.03.007" target="_blank">基于贝叶斯优化的支持向量回归预测帕金森病严重程度研究</a></div>
                         <div class="publication-authors">Jing Wang, Pengwei Wang, Xiao Xie, Hongfang Han</div>
                         <div class="publication-venue">Journal of Xinyang Normal University (Natural Science Edition), 2025, 38(3): 297-303. (in Chinese)</div>
                         <div class="publication-dates">
@@ -1139,7 +1136,7 @@
                         <a href="https://github.com/yuzhounh/PD-regression-82subs" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.mdpi.com/2073-8994/17/2/151" target="_blank">Incorporating symmetric smooth regularizations into sparse logistic regression for classification and feature extraction</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2073-8994/17/2/151" target="_blank">Incorporating symmetric smooth regularizations into sparse logistic regression for classification and feature extraction</a></div>
                         <div class="publication-authors">Jing Wang, Xiao Xie, Pengwei Wang, Jian Sun, Yaochen Liu, Li Zhang</div>
                         <div class="publication-venue">Symmetry, 2025, 17(2): 151.</div>
                         <div class="publication-dates">
@@ -1149,7 +1146,7 @@
                         <a href="https://github.com/yuzhounh/LR-SS" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0323281" target="_blank">Robust sparse smooth principal component analysis for face reconstruction and recognition</a></div>
+                        <div class="publication-title" lang="en"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0323281" target="_blank">Robust sparse smooth principal component analysis for face reconstruction and recognition</a></div>
                         <div class="publication-authors">Jing Wang, Xiao Xie, Li Zhang, Jian Li, Hao Cai, Yan Feng</div>
                         <div class="publication-venue">PLOS ONE, 2025, 20(5): e0323281.</div>
                         <div class="publication-dates">
@@ -1160,7 +1157,7 @@
                         <a href="https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0323281.s001" class="resource-link-inline" target="_blank">Supplementary materials</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.liebertpub.com/doi/abs/10.1089/brain.2024.0032" target="_blank">Frontal Cortex Acts as Causality Transition Hub from Mirror Network to Mentalizing Network During Action Intention Understanding</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.liebertpub.com/doi/abs/10.1089/brain.2024.0032" target="_blank">Frontal Cortex Acts as Causality Transition Hub from Mirror Network to Mentalizing Network During Action Intention Understanding</a></div>
                         <div class="publication-authors">Li Zhang, Lei Zhang, Jing Wang, Yanmei Zhu</div>
                         <div class="publication-venue">Brain Connectivity, 2025, 15(1): 3-18.</div>
                         <div class="publication-dates">
@@ -1172,7 +1169,7 @@
 
                     <div class="year-header">2024</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf" target="_blank">Generalized Representation-based Classification by Lp-norm for Face Recognition</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf" target="_blank">Generalized Representation-based Classification by Lp-norm for Face Recognition</a></div>
                         <div class="publication-authors">Jing Wang, Xiao Xie, Li Zhang, Xusheng Chen, Hongzhou Yue, Huaping Guo</div>
                         <div class="publication-venue">IAENG International Journal of Computer Science, 2024, 51(2): 104-114.</div>
                         <div class="publication-dates">
@@ -1185,7 +1182,7 @@
 
                     <div class="year-header">2023</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://link.springer.com/chapter/10.1007/978-981-99-1642-9_30" target="_blank">Causal Connectivity Transition from Action Observation to Mentalizing Network for Understanding Other's Action Intention</a></div>
+                        <div class="publication-title" lang="en"><a href="https://link.springer.com/chapter/10.1007/978-981-99-1642-9_30" target="_blank">Causal Connectivity Transition from Action Observation to Mentalizing Network for Understanding Other's Action Intention</a></div>
                         <div class="publication-authors">Li Zhang, Jing Wang, Yanmei Zhu</div>
                         <div class="publication-venue">International Conference on Neural Information Processing (ICONIP 2022), Proceedings, Part V (CCIS 1792). Singapore: Springer Nature Singapore, 2023: 350-360.</div>
                         <div class="publication-dates">
@@ -1197,7 +1194,7 @@
 
                     <div class="year-header">2022</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.mdpi.com/2076-3417/12/24/12913" target="_blank">Fusion of bilateral 2DPCA information for image reconstruction and recognition</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2076-3417/12/24/12913" target="_blank">Fusion of bilateral 2DPCA information for image reconstruction and recognition</a></div>
                         <div class="publication-authors">Jing Wang, Mengli Zhao, Xiao Xie, Li Zhang, Wenbo Zhu</div>
                         <div class="publication-venue">Applied Sciences, 2022, 12(24): 12913.</div>
                         <div class="publication-dates">
@@ -1207,7 +1204,7 @@
                         <a href="https://github.com/yuzhounh/DB2DPCA" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.mdpi.com/2076-3417/12/23/11967" target="_blank">A nested u-shaped residual codec network for strip steel defect detection</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2076-3417/12/23/11967" target="_blank">A nested u-shaped residual codec network for strip steel defect detection</a></div>
                         <div class="publication-authors">Huaping Guo, Shanggui Zhan, Li Zhang, Wenbo Zhu, Yange Sun, Jing Wang</div>
                         <div class="publication-venue">Applied Sciences, 2022, 12(23): 11967.</div>
                         <div class="publication-dates">
@@ -1216,7 +1213,7 @@
                         <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-11967/article_deploy/applsci-12-11967.pdf?version=1669208575" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.1003-0972.2022.03.024" target="_blank">基于广义稀疏逻辑回归的全脑分类</a></div>
+                        <div class="publication-title" lang="zh-CN"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.1003-0972.2022.03.024" target="_blank">基于广义稀疏逻辑回归的全脑分类</a></div>
                         <div class="publication-authors">Jing Wang, Bao Zhang, Xiao Xie, Jian Li, Li Zhang, Huaping Guo</div>
                         <div class="publication-venue">Journal of Xinyang Normal University (Natural Science Edition), 2022, 35(3): 488-493. (in Chinese)</div>
                         <div class="publication-dates">
@@ -1226,7 +1223,7 @@
                         <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2022.03.024.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0JLxj7LQJ-QOAahlFpQDnSnlJkDPEDQJLWH1blMIwUtRXMWQt-A5dRfyFnzUT3gyTKR5jVjyxw4Ne0-ZLEiYHXb_aKeWQipXucooThLB1HvYeG5-VhEz8t6NbwABxyrJTOQWNrpMCl57Dom-Byf14IR5pEfNx39nnx4Vem3CGb_ng==&uniplatform=NZKPT&language=CHS" target="_blank">新工科背景下人工智能课程的教学改革</a></div>
+                        <div class="publication-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0JLxj7LQJ-QOAahlFpQDnSnlJkDPEDQJLWH1blMIwUtRXMWQt-A5dRfyFnzUT3gyTKR5jVjyxw4Ne0-ZLEiYHXb_aKeWQipXucooThLB1HvYeG5-VhEz8t6NbwABxyrJTOQWNrpMCl57Dom-Byf14IR5pEfNx39nnx4Vem3CGb_ng==&uniplatform=NZKPT&language=CHS" target="_blank">新工科背景下人工智能课程的教学改革</a></div>
                         <div class="publication-authors">Yan Feng, Lei You, Jian Li, Jing Wang</div>
                         <div class="publication-venue">Fujian Computer, 2022, 38(4): 118-120. (in Chinese)</div>
                         <div class="publication-dates">
@@ -1236,7 +1233,7 @@
                         <a href="PDF/feng2022teaching.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.20200779" target="_blank">基于抖音共同联系人的群体用户关系分析</a></div>
+                        <div class="publication-title" lang="zh-CN"><a href="https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.20200779" target="_blank">基于抖音共同联系人的群体用户关系分析</a></div>
                         <div class="publication-authors">Hongzhou Le, Shuilong He, Jing Wang</div>
                         <div class="publication-venue">Computer Research and Development, 2022, 59(4): 796-812. (in Chinese)</div>
                         <div class="publication-dates">
@@ -1248,7 +1245,7 @@
 
                     <div class="year-header">2021</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://ieeexplore.ieee.org/document/9642176" target="_blank">Robot manipulator control via solving four-layered time-variant equations including linear, nonlinear equalities and inequalities</a></div>
+                        <div class="publication-title" lang="en"><a href="https://ieeexplore.ieee.org/document/9642176" target="_blank">Robot manipulator control via solving four-layered time-variant equations including linear, nonlinear equalities and inequalities</a></div>
                         <div class="publication-authors">Xinhui Zhu, Li Zhang, Yang Shi, Jing Wang, Jian Li</div>
                         <div class="publication-venue">International Conference on Intelligent Control and Information Processing (ICICIP 2021). IEEE, 2021: 416-421.</div>
                         <div class="publication-dates">
@@ -1258,7 +1255,7 @@
                         <a href="PDF/zhu2021robot.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.1003-0972.2021.04.024" target="_blank">面向人群计数的对偶卷积神经网络</a></div>
+                        <div class="publication-title" lang="zh-CN"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.1003-0972.2021.04.024" target="_blank">面向人群计数的对偶卷积神经网络</a></div>
                         <div class="publication-authors">Huaping Guo, Rui Wang, Jing Wang, Yange Sun, Jian Li, Meng Li</div>
                         <div class="publication-venue">Journal of Xinyang Normal University (Natural Science Edition), 2021, 34(4): 650-654. (in Chinese)</div>
                         <div class="publication-dates">
@@ -1268,7 +1265,7 @@
                         <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2021.04.024.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.sciencedirect.com/science/article/pii/S0307904X2100144X" target="_blank">Real-time robot manipulator tracking control as multilayered time-varying problem</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/pii/S0307904X2100144X" target="_blank">Real-time robot manipulator tracking control as multilayered time-varying problem</a></div>
                         <div class="publication-authors">Jian Li, Xinhui Zhu, Yang Shi, Jing Wang, Huaping Guo</div>
                         <div class="publication-venue">Applied Mathematical Modelling, 2021, 96: 355-366.</div>
                         <div class="publication-dates">
@@ -1280,7 +1277,7 @@
 
                     <div class="year-header">2020</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.25035" target="_blank">EEG source‐space synchrostate transitions and Markov modeling in the math‐gifted brain during a long‐chain reasoning task</a></div>
+                        <div class="publication-title" lang="en"><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.25035" target="_blank">EEG source‐space synchrostate transitions and Markov modeling in the math‐gifted brain during a long‐chain reasoning task</a></div>
                         <div class="publication-authors">Li Zhang, John Q. Gan, Yanmei Zhu, Jing Wang, Haixian Wang</div>
                         <div class="publication-venue">Human Brain Mapping, 2020, 41(13): 3620-3636.</div>
                         <div class="publication-dates">
@@ -1292,7 +1289,7 @@
 
                     <div class="year-header">2018</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0KdB90htsp7xa-qt7gVjvHEsTrKiROyBFSgIRa30NfWdkc5C8lrrdE-2QjLiTxE7--b2lG5qfA4gj1niTIqE7e1xuMI-Va6xhuqemJcemQ3AaZVbM2xuf3ZoN2j2s8mUhYo_ia6_jrJA6v0YUgZXB0ttHQUQC_EjTj7uZhFap6MSJ-iNhV0nF0e&uniplatform=NZKPT&language=CHS" target="_blank">基于静息态fMRI中超体素的全脑分割研究</a></div>
+                        <div class="publication-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0KdB90htsp7xa-qt7gVjvHEsTrKiROyBFSgIRa30NfWdkc5C8lrrdE-2QjLiTxE7--b2lG5qfA4gj1niTIqE7e1xuMI-Va6xhuqemJcemQ3AaZVbM2xuf3ZoN2j2s8mUhYo_ia6_jrJA6v0YUgZXB0ttHQUQC_EjTj7uZhFap6MSJ-iNhV0nF0e&uniplatform=NZKPT&language=CHS" target="_blank">基于静息态fMRI中超体素的全脑分割研究</a></div>
                         <div class="publication-authors">Jing Wang</div>
                         <div class="publication-venue">Ph.D. thesis. Nanjing: Southeast University, 2018. (in Chinese)</div>
                         <div class="publication-dates">
@@ -1302,7 +1299,7 @@
                         <a href="PDF/wang2018thesis.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00166/full" target="_blank">Generation of individual whole-brain atlases with resting-state fMRI data using simultaneous graph computation and parcellation</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00166/full" target="_blank">Generation of individual whole-brain atlases with resting-state fMRI data using simultaneous graph computation and parcellation</a></div>
                         <div class="publication-authors">Jing Wang, Zhifeng Hao, Haixian Wang</div>
                         <div class="publication-venue">Frontiers in Human Neuroscience, 2018, 12: 166.</div>
                         <div class="publication-dates">
@@ -1315,7 +1312,7 @@
 
                     <div class="year-header">2016</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00659/full" target="_blank">A supervoxel-based method for groupwise whole brain parcellation with resting-state fMRI data</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00659/full" target="_blank">A supervoxel-based method for groupwise whole brain parcellation with resting-state fMRI data</a></div>
                         <div class="publication-authors">Jing Wang, Haixian Wang</div>
                         <div class="publication-venue">Frontiers in Human Neuroscience, 2016, 10: 659.</div>
                         <div class="publication-dates">
@@ -1326,7 +1323,7 @@
                         <a href="https://www.frontiersin.org/api/v4/articles/229127/file/Data_Sheet_1.PDF/229127_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline" target="_blank">Supplementary Materials</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://link.springer.com/chapter/10.1007/978-3-319-46675-0_15" target="_blank">Parcellating whole brain for individuals by simple linear iterative clustering</a></div>
+                        <div class="publication-title" lang="en"><a href="https://link.springer.com/chapter/10.1007/978-3-319-46675-0_15" target="_blank">Parcellating whole brain for individuals by simple linear iterative clustering</a></div>
                         <div class="publication-authors">Jing Wang, Zilan Hu, Haixian Wang</div>
                         <div class="publication-venue">International Conference on Neural Information Processing (ICONIP 2016), Proceedings, Part III (LNCS 9949). Cham: Springer International Publishing, 2016: 131-139.</div>
                         <div class="publication-dates">
@@ -1337,7 +1334,7 @@
                         <a href="https://github.com/yuzhounh/SLIC-individual" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://ieeexplore.ieee.org/document/7087369" target="_blank">Generalized 2-D principal component analysis by Lp-norm for image analysis</a></div>
+                        <div class="publication-title" lang="en"><a href="https://ieeexplore.ieee.org/document/7087369" target="_blank">Generalized 2-D principal component analysis by Lp-norm for image analysis</a></div>
                         <div class="publication-authors">Jing Wang</div>
                         <div class="publication-venue">IEEE Transactions on Cybernetics, 2016, 46(3): 792-803.</div>
                         <div class="publication-dates">
@@ -1350,7 +1347,7 @@
 
                     <div class="year-header">2014</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S1746809412001334" target="_blank">L1-norm based discriminative spatial pattern for single-trial EEG classification</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/abs/pii/S1746809412001334" target="_blank">L1-norm based discriminative spatial pattern for single-trial EEG classification</a></div>
                         <div class="publication-authors">Qin Tang, Jing Wang, Haixian Wang</div>
                         <div class="publication-venue">Biomedical Signal Processing and Control, 2014, 10: 313-321.</div>
                         <div class="publication-dates">
@@ -1362,7 +1359,7 @@
 
                     <div class="year-header">2013</div>
                     <div class="publication-item">
-                        <div class="publication-title"><a href="https://www.sciencedirect.com/science/article/pii/S0893608013001640" target="_blank">2DPCA with L1-norm for simultaneously robust and sparse modelling</a></div>
+                        <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/pii/S0893608013001640" target="_blank">2DPCA with L1-norm for simultaneously robust and sparse modelling</a></div>
                         <div class="publication-authors">Haixian Wang, Jing Wang</div>
                         <div class="publication-venue">Neural Networks, 2013, 46: 190-198.</div>
                         <div class="publication-dates">
@@ -1379,28 +1376,28 @@
                     <h2>Patents</h2>
 
                     <div class="patent-item">
-                        <div class="patent-title"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0KZSr1UdG5GDxIcBZhxsqsQkR469q25B0gm-Vw1nOu2ADhqPGnyyBixjVtqAG7xBi7EC18MTSuuoPLHDD1Bwu4ocSy7iRQJPHcLp5MMGKJBR27s_lqsNLNkTTOsiIl9u-HMxqkgjdEphH7hL1hVWb_SDfqRBMuC0UJi2Rkj1wTs1A==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于鲁棒稀疏平滑主成分分析的人脸识别和重建方法及系统</a></div>
+                        <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0KZSr1UdG5GDxIcBZhxsqsQkR469q25B0gm-Vw1nOu2ADhqPGnyyBixjVtqAG7xBi7EC18MTSuuoPLHDD1Bwu4ocSy7iRQJPHcLp5MMGKJBR27s_lqsNLNkTTOsiIl9u-HMxqkgjdEphH7hL1hVWb_SDfqRBMuC0UJi2Rkj1wTs1A==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于鲁棒稀疏平滑主成分分析的人脸识别和重建方法及系统</a></div>
                         <div class="patent-inventors">Jing Wang, Xiao Xie, Li Zhang</div>
                         <div class="patent-info">China: CN116052243A, 2023-05-02. (in Chinese)</div>
                         <a href="PDF/wang2023patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
 
                     <div class="patent-item">
-                        <div class="patent-title"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0Kz8eZjNGxLelf_wEAfWKTwzCULw2jOdwiULclsNB3nc1TpdHbyUglan-75LO0uKd0EKAuqqwmWOBd9dZExVqrUZL7zcIV-jTkzoaHIIVcnt0ezdxn5SJFyfqh9-20xxkVufCy1bvAX23ANhkF4rbl5_-hJ_kQzh0MxaYJ1nbaLLA==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于多层结构的冗余度机械臂多任务控制方法</a></div>
+                        <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0Kz8eZjNGxLelf_wEAfWKTwzCULw2jOdwiULclsNB3nc1TpdHbyUglan-75LO0uKd0EKAuqqwmWOBd9dZExVqrUZL7zcIV-jTkzoaHIIVcnt0ezdxn5SJFyfqh9-20xxkVufCy1bvAX23ANhkF4rbl5_-hJ_kQzh0MxaYJ1nbaLLA==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于多层结构的冗余度机械臂多任务控制方法</a></div>
                         <div class="patent-inventors">Jian Li, Xinhui Zhu, Yange Sun, Li Zhang, Jing Wang</div>
                         <div class="patent-info">China: CN113084803B, 2022-04-22. (in Chinese)</div>
                         <a href="PDF/li2022patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
 
                     <div class="patent-item">
-                        <div class="patent-title"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0L2rZ6xxYqtHnghWgR3aXebIDwMyFPW3o68-bwpMfusa_rZcSrskLAQwHXE4wIMhYCugy6hinLUIf75jC08gVIPTZLwR2w6TjKuce7HTnztiVUzm7NZ9WhNKcLOcK1sKYGQUyCVyhBGyYKJWGAcQcEHJbVBKjppLsu0ntjSvAx1uA==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于广义表示的人脸图像分类方法</a></div>
+                        <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0L2rZ6xxYqtHnghWgR3aXebIDwMyFPW3o68-bwpMfusa_rZcSrskLAQwHXE4wIMhYCugy6hinLUIf75jC08gVIPTZLwR2w6TjKuce7HTnztiVUzm7NZ9WhNKcLOcK1sKYGQUyCVyhBGyYKJWGAcQcEHJbVBKjppLsu0ntjSvAx1uA==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于广义表示的人脸图像分类方法</a></div>
                         <div class="patent-inventors">Jing Wang, Bao Zhang, Jian Li, Hejun Xuan, Yange Sun, Huaping Guo</div>
                         <div class="patent-info">China: CN111931595B, 2022-05-24. (in Chinese)</div>
                         <a href="PDF/wang2022patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
 
                     <div class="patent-item">
-                        <div class="patent-title"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0LTvcae2EYR--f3PQNYyrJlfQaFMdnahkg-S4OsuVh62SCm5HrQ066cK_Xl2S54TId2KCo7spgJeFZnEavcHvN2GWGxaMzotfwEbd7Bs5JAtPSxm6_kpXwdAxbIev1zx6qRQ299jtSVtkt3ya6MGA4I-oK2W7DOUrTzl-o9hUdX7Q==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于直接双侧二维主成分分析的图像识别和图像重建方法</a></div>
+                        <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0LTvcae2EYR--f3PQNYyrJlfQaFMdnahkg-S4OsuVh62SCm5HrQ066cK_Xl2S54TId2KCo7spgJeFZnEavcHvN2GWGxaMzotfwEbd7Bs5JAtPSxm6_kpXwdAxbIev1zx6qRQ299jtSVtkt3ya6MGA4I-oK2W7DOUrTzl-o9hUdX7Q==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于直接双侧二维主成分分析的图像识别和图像重建方法</a></div>
                         <div class="patent-inventors">Haixian Wang, Jing Wang</div>
                         <div class="patent-info">China: CN103955706B, 2017-03-22. (in Chinese)</div>
                         <a href="PDF/wang2014patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
@@ -1419,7 +1416,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">D</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://day-garden.pages.dev/" target="_blank" rel="noopener noreferrer">Day Garden</a></div>
                         </div>
-                        <div class="vibe-subtitle">A calm daily homepage with weather, classical poetry, seasonal plants, wellness reminders, personal dates, and optional cloud sync.</div>
+                        <div class="vibe-subtitle" data-zh="简洁的每日起始页，汇集天气、古诗词、时令植物、健康提醒和个人纪念日，可按需开启云同步。">A calm daily homepage with weather, classical poetry, seasonal plants, wellness reminders, personal dates, and optional cloud sync.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/day-garden" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Code</a>
                             <a href="https://day-garden.pages.dev/" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Site</a>
@@ -1430,7 +1427,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">P</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://page-trace.pages.dev/" target="_blank" rel="noopener noreferrer">Page Trace</a></div>
                         </div>
-                        <div class="vibe-subtitle">Web memo & cloud capture: lightweight userscript quick notes with Firestore sync and management dashboard.</div>
+                        <div class="vibe-subtitle" data-zh="用轻量级浏览器脚本随手记录笔记、摘录网页内容，通过 Firestore 同步，在管理面板中统一整理。">Web memo & cloud capture: lightweight userscript quick notes with Firestore sync and management dashboard.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/page-trace" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://page-trace.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
@@ -1442,7 +1439,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">H</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://hotlist-hub.vercel.app/" target="_blank" rel="noopener noreferrer">Hotlist Hub</a></div>
                         </div>
-                        <div class="vibe-subtitle">Real-time hotlists from news, social, tech, developer, video, music, finance, and sports platforms in one card wall.</div>
+                        <div class="vibe-subtitle" data-zh="用卡片集中展示新闻、社交、科技、开发者社区、视频、音乐、财经和体育等平台的实时热榜。">Real-time hotlists from news, social, tech, developer, video, music, finance, and sports platforms in one card wall.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/hotlist-hub" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://hotlist-hub.vercel.app/" class="resource-link-inline" target="_blank">Site</a>
@@ -1453,7 +1450,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">A</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://ai-resource-hub.pages.dev/" target="_blank" rel="noopener noreferrer">AI Resource Hub</a></div>
                         </div>
-                        <div class="vibe-subtitle">AI tools, API consoles, and Agent ecosystem map in one static resource hub.</div>
+                        <div class="vibe-subtitle" data-zh="汇集 AI 工具、API 控制台入口和智能体生态图谱的静态导航站。">AI tools, API consoles, and Agent ecosystem map in one static resource hub.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/ai-resource-hub" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://ai-resource-hub.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
@@ -1464,7 +1461,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">J</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://journal-quartile-index.pages.dev/" target="_blank" rel="noopener noreferrer">Journal Quartile Index</a></div>
                         </div>
-                        <div class="vibe-subtitle">Multi-year JCR impact factor &amp; quartile index (2021–2026): search journals, browse categories, history trends, and Firebase sync.</div>
+                        <div class="vibe-subtitle" data-zh="查询 2021–2026 年 JCR 期刊影响因子和分区，按学科浏览期刊，查看历年变化，支持 Firebase 同步。">Multi-year JCR impact factor &amp; quartile index (2021–2026): search journals, browse categories, history trends, and Firebase sync.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/journal-quartile-index" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://journal-quartile-index.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
@@ -1475,7 +1472,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">E</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://english-word-master.pages.dev/" target="_blank" rel="noopener noreferrer">English Word Master</a></div>
                         </div>
-                        <div class="vibe-subtitle">AI-powered vocabulary learning: text analysis, lemmatization, quizzes, mistake review, and Firebase sync.</div>
+                        <div class="vibe-subtitle" data-zh="借助 AI 学习英语词汇，支持文本分析、词形还原、词汇测验、错题复习和 Firebase 同步。">AI-powered vocabulary learning: text analysis, lemmatization, quizzes, mistake review, and Firebase sync.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/english-word-master" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/english-word-master/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1487,7 +1484,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">M</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://music-collection.pages.dev/" target="_blank" rel="noopener noreferrer">Music Collection</a></div>
                         </div>
-                        <div class="vibe-subtitle">Export, merge, deduplicate, categorize NetEase and Kuwo playlists, and display them as a static site.</div>
+                        <div class="vibe-subtitle" data-zh="导出并合并网易云音乐和酷我音乐的歌单，去除重复歌曲，按类别整理后生成静态展示网站。">Export, merge, deduplicate, categorize NetEase and Kuwo playlists, and display them as a static site.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/music-collection" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://music-collection.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
@@ -1498,7 +1495,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">D</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://douban-movies-ranking.pages.dev/" target="_blank" rel="noopener noreferrer">Douban Movies Ranking</a></div>
                         </div>
-                        <div class="vibe-subtitle">Douban movie list crawler and logarithmic popularity ranking.</div>
+                        <div class="vibe-subtitle" data-zh="采集豆瓣电影榜单数据，按对数算法计算影片热度并排名。">Douban movie list crawler and logarithmic popularity ranking.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/douban-movies-ranking" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://douban-movies-ranking.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
@@ -1509,7 +1506,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">D</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://douban-books-ranking.pages.dev/" target="_blank" rel="noopener noreferrer">Douban Books Ranking</a></div>
                         </div>
-                        <div class="vibe-subtitle">Douban book tags, lists, and series rankings.</div>
+                        <div class="vibe-subtitle" data-zh="按标签、书单和丛书查看豆瓣图书排名。">Douban book tags, lists, and series rankings.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/douban-books-ranking" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://douban-books-ranking.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
@@ -1524,7 +1521,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">T</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/timelens-chrome-extension" target="_blank" rel="noopener noreferrer">Time Lens</a></div>
                         </div>
-                        <div class="vibe-subtitle">Local-first Chrome extension for website time tracking, visualization, and periodic reports.</div>
+                        <div class="vibe-subtitle" data-zh="优先在本地保存数据的 Chrome 扩展，记录各网站的浏览时长，提供统计图表和定期报告。">Local-first Chrome extension for website time tracking, visualization, and periodic reports.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/timelens-chrome-extension" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/timelens-chrome-extension/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1536,7 +1533,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">L</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/light-mail" target="_blank" rel="noopener noreferrer">Light Mail</a></div>
                         </div>
-                        <div class="vibe-subtitle">Local-first Windows email client with multiple accounts, instant notifications, offline reading, and independent compose windows.</div>
+                        <div class="vibe-subtitle" data-zh="优先在本地存储邮件的 Windows 客户端，支持多账户、即时通知、离线阅读和独立写信窗口。">Local-first Windows email client with multiple accounts, instant notifications, offline reading, and independent compose windows.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/light-mail" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/light-mail/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1547,7 +1544,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">F</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/focus-pace" target="_blank" rel="noopener noreferrer">Focus Pace</a></div>
                         </div>
-                        <div class="vibe-subtitle">A calm Windows focus-and-rest rhythm utility.</div>
+                        <div class="vibe-subtitle" data-zh="简洁的 Windows 计时工具，帮助你安排专注和休息时间。">A calm Windows focus-and-rest rhythm utility.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/focus-pace" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/focus-pace/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1558,7 +1555,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">S</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/soft-trace" target="_blank" rel="noopener noreferrer">Soft Trace</a></div>
                         </div>
-                        <div class="vibe-subtitle">Local-first Windows app usage tracker with daily rankings, tray controls, optional cloud sync, and ManicTime import.</div>
+                        <div class="vibe-subtitle" data-zh="在本地记录 Windows 应用使用时长，提供每日排行和托盘快捷操作，支持导入 ManicTime 数据，可按需开启云同步。">Local-first Windows app usage tracker with daily rankings, tray controls, optional cloud sync, and ManicTime import.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/soft-trace" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/soft-trace/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1569,7 +1566,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">S</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/SumatraX" target="_blank" rel="noopener noreferrer">SumatraX</a></div>
                         </div>
-                        <div class="vibe-subtitle">Fast, lightweight multi-format document reader (PDF, EPUB, MOBI) with enhanced UI and Markdown support.</div>
+                        <div class="vibe-subtitle" data-zh="快速轻巧的多格式文档阅读器，支持 PDF、EPUB、MOBI 等格式，改进了阅读界面，并加入 Markdown 支持。">Fast, lightweight multi-format document reader (PDF, EPUB, MOBI) with enhanced UI and Markdown support.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/SumatraX" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/SumatraX/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1580,7 +1577,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">X</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/xZip" target="_blank" rel="noopener noreferrer">xZip</a></div>
                         </div>
-                        <div class="vibe-subtitle">Native Windows archive utility based on NanaZip and 7-Zip, with batch operations and an English and Simplified Chinese interface.</div>
+                        <div class="vibe-subtitle" data-zh="基于 NanaZip 和 7-Zip 的 Windows 原生压缩工具，支持批量操作，提供简体中文和英文界面。">Native Windows archive utility based on NanaZip and 7-Zip, with batch operations and an English and Simplified Chinese interface.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/xZip" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Code</a>
                             <a href="https://github.com/yuzhounh/xZip/releases" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Release</a>
@@ -1591,7 +1588,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">F</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/file-search" target="_blank" rel="noopener noreferrer">File Search</a></div>
                         </div>
-                        <div class="vibe-subtitle">Fast Windows file and folder search with Everything, optional local content indexing, and configurable folder rules.</div>
+                        <div class="vibe-subtitle" data-zh="借助 Everything 快速搜索 Windows 文件和文件夹，可按需建立本地文件内容索引，并自定义文件夹搜索规则。">Fast Windows file and folder search with Everything, optional local content indexing, and configurable folder rules.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/file-search" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Code</a>
                             <a href="https://github.com/yuzhounh/file-search/releases" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Release</a>
@@ -1602,7 +1599,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">X</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/xRemote" target="_blank" rel="noopener noreferrer">xRemote</a></div>
                         </div>
-                        <div class="vibe-subtitle">Windows remote session manager based on 1Remote, with tabbed RDP, SSH and VNC connections, a quick launcher, and customizable themes.</div>
+                        <div class="vibe-subtitle" data-zh="基于 1Remote 的 Windows 远程会话管理器，可用标签页管理 RDP、SSH 和 VNC 连接，提供快速启动器和自定义主题。">Windows remote session manager based on 1Remote, with tabbed RDP, SSH and VNC connections, a quick launcher, and customizable themes.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/xRemote" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/xRemote/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1613,7 +1610,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">L</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/link-flow" target="_blank" rel="noopener noreferrer">Link Flow</a></div>
                         </div>
-                        <div class="vibe-subtitle">Minimalist personal content &amp; file transfer between mobile and PC, with PWA support and clipboard sync.</div>
+                        <div class="vibe-subtitle" data-zh="在手机与电脑之间便捷传送内容和文件，支持渐进式网页应用（PWA）和剪贴板同步。">Minimalist personal content &amp; file transfer between mobile and PC, with PWA support and clipboard sync.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/link-flow" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/link-flow/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1624,7 +1621,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">M</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/markdown-viewer" target="_blank" rel="noopener noreferrer">Markdown Viewer</a></div>
                         </div>
-                        <div class="vibe-subtitle">Lightweight Windows Markdown reader powered by Rust and WebView2, with KaTeX LaTeX math and auto TOC.</div>
+                        <div class="vibe-subtitle" data-zh="基于 Rust 和 WebView2 的轻量级 Windows Markdown 阅读器，支持自动生成目录，并通过 KaTeX 渲染 LaTeX 数学公式。">Lightweight Windows Markdown reader powered by Rust and WebView2, with KaTeX LaTeX math and auto TOC.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/markdown-viewer" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/markdown-viewer/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1635,7 +1632,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">L</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/light-note" target="_blank" rel="noopener noreferrer">Light Note</a></div>
                         </div>
-                        <div class="vibe-subtitle">Local-first lightweight note app for Windows, Web, and Android with SQLite FTS5 search, rich text, KaTeX formulas, and cloud sync.</div>
+                        <div class="vibe-subtitle" data-zh="优先在本地保存笔记的轻量级应用，适用于 Windows、网页和 Android，支持 SQLite FTS5 全文检索、富文本、KaTeX 公式和云同步。">Local-first lightweight note app for Windows, Web, and Android with SQLite FTS5 search, rich text, KaTeX formulas, and cloud sync.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/light-note" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/light-note/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1651,7 +1648,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">T</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/Tampermonkey-scripts" target="_blank" rel="noopener noreferrer">Tampermonkey Scripts</a></div>
                         </div>
-                        <div class="vibe-subtitle">A collection of Tampermonkey userscripts.</div>
+                        <div class="vibe-subtitle" data-zh="适用于篡改猴（Tampermonkey）的用户脚本合集。">A collection of Tampermonkey userscripts.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/Tampermonkey-scripts" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://greasyfork.org/en/users/1376154-yuzhounh" class="resource-link-inline" target="_blank">Greasy Fork</a>
@@ -1662,7 +1659,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">O</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/Open-with-Antigravity" target="_blank" rel="noopener noreferrer">Open with Antigravity</a></div>
                         </div>
-                        <div class="vibe-subtitle">Add Antigravity editor options to the Windows context menu for files, folders, and folder backgrounds.</div>
+                        <div class="vibe-subtitle" data-zh="在 Windows 文件、文件夹和文件夹空白处的右键菜单中添加“使用 Antigravity 打开”选项。">Add Antigravity editor options to the Windows context menu for files, folders, and folder backgrounds.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/Open-with-Antigravity" class="resource-link-inline" target="_blank">Code</a>
                         </div>
@@ -1672,7 +1669,7 @@
                             <div class="vibe-icon"><span class="vibe-icon-letter">O</span><img class="vibe-icon-img" alt="" hidden></div>
                             <div class="vibe-title"><a href="https://github.com/yuzhounh/Open-with-Cursor" target="_blank" rel="noopener noreferrer">Open with Cursor</a></div>
                         </div>
-                        <div class="vibe-subtitle">Add Cursor editor options to the Windows context menu for files, folders, and folder backgrounds.</div>
+                        <div class="vibe-subtitle" data-zh="在 Windows 文件、文件夹和文件夹空白处的右键菜单中添加“使用 Cursor 打开”选项。">Add Cursor editor options to the Windows context menu for files, folders, and folder backgrounds.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/Open-with-Cursor" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/Open-with-Cursor/releases" class="resource-link-inline" target="_blank">Release</a>
@@ -1682,7 +1679,7 @@
                 </section>
             </div>
 
-            <div class="footer">
+            <div class="footer" data-zh="© 2025–2026 王敬。保留所有权利。">
                 &copy; 2025-2026 Jing Wang. All rights reserved.
             </div>
         </div>
@@ -1717,7 +1714,7 @@
         <div class="drawer-footer">
             <div class="drawer-theme-row">
                 <span class="drawer-theme-label">Language</span>
-                <button type="button" class="lang-toggle-btn" id="drawer-lang-toggle" aria-label="Toggle language" title="Toggle language (L)">
+                <button type="button" class="lang-toggle-btn" id="drawer-lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">
                     <span class="lang-toggle-text">中</span>
                 </button>
             </div>
@@ -1750,7 +1747,9 @@
                 if (icon) {
                     icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
                 }
-                var label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+                var label = document.documentElement.lang === 'zh-CN'
+                    ? (isDark ? '切换到浅色模式' : '切换到深色模式')
+                    : (isDark ? 'Switch to light mode' : 'Switch to dark mode');
                 btn.setAttribute('aria-label', label);
                 btn.setAttribute('title', label);
             });
@@ -1758,18 +1757,20 @@
 
         var isDarkNow = document.documentElement.getAttribute('data-theme') === 'dark';
         updateThemeUI(isDarkNow);
+        document.addEventListener('ah:lang-changed', function() {
+            updateThemeUI(document.documentElement.getAttribute('data-theme') === 'dark');
+        });
 
         function toggleTheme() {
             var currentDark = document.documentElement.getAttribute('data-theme') === 'dark';
             var nextDark = !currentDark;
             if (nextDark) {
                 document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
             } else {
                 document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
             }
             updateThemeUI(nextDark);
+            try { localStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch { /* Session only. */ }
         }
 
         if (themeToggleBtn) {
@@ -1781,7 +1782,9 @@
 
         if (window.matchMedia) {
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-                if (!localStorage.getItem('theme')) {
+                var preference;
+                try { preference = localStorage.getItem('theme'); } catch { /* Storage may be disabled. */ }
+                if (!preference) {
                     if (e.matches) {
                         document.documentElement.setAttribute('data-theme', 'dark');
                         updateThemeUI(true);
@@ -2054,6 +2057,6 @@
         if (document.getElementById('tab-vibes').classList.contains('active')) loadVibeIconsOnce();
     })();
     </script>
-    <script src="i18n.js?v=20261031-1"></script>
+    <script src="i18n.js?v=20261212-1"></script>
 </body>
 </html>

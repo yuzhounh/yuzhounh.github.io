@@ -1,181 +1,113 @@
-// Shell-only bilingual runtime for the Academic Homepage. The site is
-// English-first, so this adds a Simplified Chinese shell: when language is
-// "zh" it translates the navigation / section headings / theme & drawer labels
-// to Chinese; content (publications, patents, profile text) is left untouched.
-// Default English; choice stored in localStorage, switched from the header or
-// the mobile drawer.
+/* English is the source in index.html. Keep individual translations next to
+   their content (data-zh) and shared interface strings here. */
 (function () {
-  var STORAGE_KEY = 'academic_homepage_lang';
-
-  // English (source) -> Chinese (translation)
-  var DICT = {
-    'Associate Professor · Xinyang Normal University': '副教授 · 信阳师范学院',
-    'Toggle dark mode': '切换深色模式',
-    'Toggle theme': '切换外观主题',
-    'Switch to light mode': '切换浅色模式',
-    'Switch to dark mode': '切换深色模式',
-    'Toggle menu': '打开菜单',
-    'Toggle navigation menu': '打开导航菜单',
-    'Homepage sections': '首页分区',
+  const STORAGE_KEY = 'academic_homepage_lang';
+  const labels = {
+    'Jing Wang': '王敬',
     'Home': '首页',
+    'Homepage': '个人主页',
     'Publications': '发表论文',
-    'Vibes': '生活随笔',
+    'Vibes': '软件作品',
     'Basic Information': '基本信息',
+    'Research Interests:': '研究方向：',
+    'Email:': '邮箱：',
+    'XYNU': '校内主页',
+    'Google Scholar': '谷歌学术',
     'Education and Work Experience': '教育与工作经历',
     'Students': '学生',
     'Patents': '专利',
-    'Mobile Navigation': '移动导航',
-    'Homepage': '主页',
+    'Published:': '正式发表：',
+    'Online:': '在线发表：',
+    'Posted:': '预印本发布：',
+    'Code': '源代码',
+    'Supplementary materials': '补充材料',
+    'Supplementary Materials': '补充材料',
+    'Web Apps': '网页应用',
+    'Tools & Extensions': '工具与扩展',
+    'Developer Utilities': '开发工具',
+    'Site': '网站',
+    'Release': '发布版本',
+    'Extension': '浏览器扩展',
+    'Toggle menu': '切换菜单',
+    'Toggle navigation menu': '切换导航菜单',
+    'Homepage sections': '主页栏目',
+    'Mobile Navigation': '移动端导航',
     'Close menu': '关闭菜单',
     'Theme': '外观主题',
-    'Research Interests:': '研究方向：',
-    'Email:': '邮箱：',
-    '语言 / Language': '语言 / Language',
-    'Language': '界面语言',
-    'Toggle language': '切换界面语言',
-    'Toggle language (L)': '切换界面语言 (L)',
-    'Switch to English (L)': '切换为 English (L)',
-    'Switch to Chinese (L)': '切换为简体中文 (L)',
+    'Language': '语言'
   };
 
-  var origText = new WeakMap();
-  var origAttr = new WeakMap();
+  // Only bind interface text, leaving citations, product names and icons intact.
+  const translations = [];
+  const buttons = document.querySelectorAll('.lang-toggle-btn');
+  const shared = [
+    'h1', 'h2', '.tab-link', '.profile-info strong', '.social-links a',
+    '.publication-dates span', '.resource-link-inline', '.vibe-category',
+    '.drawer-brand span', '.drawer-nav-item span', '.drawer-theme-label'
+  ];
+  document.querySelectorAll(shared.join(',')).forEach(element => {
+    element.childNodes.forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const en = node.nodeValue;
+      const key = en.trim();
+      if (Object.hasOwn(labels, key)) {
+        translations.push({ node, property: 'nodeValue', en, zh: en.replace(key, labels[key]) });
+      }
+    });
+  });
+  document.querySelectorAll('[data-zh]').forEach(node => {
+    const property = node.tagName === 'META' ? 'content' : 'textContent';
+    translations.push({ node, property, en: node[property], zh: node.dataset.zh });
+  });
+  document.querySelectorAll('[title], [aria-label]').forEach(element => {
+    for (const name of ['title', 'aria-label']) {
+      const node = element.getAttributeNode(name);
+      if (node && Object.hasOwn(labels, node.value)) {
+        translations.push({ node, property: 'value', en: node.value, zh: labels[node.value] });
+      }
+    }
+  });
 
-  function normalize(lang) {
-    return lang === 'zh' ? 'zh' : 'en';
-  }
-  function getLang() {
-    try {
-      return normalize(localStorage.getItem(STORAGE_KEY) || 'en');
-    } catch (e) {
-      return 'en';
+  let language;
+  function applyLanguage(value) {
+    const next = value === 'zh' ? 'zh' : 'en';
+    if (language === next) return;
+    const zh = next === 'zh';
+    language = next;
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    for (const entry of translations) {
+      if (entry.node[entry.property] !== entry[next]) entry.node[entry.property] = entry[next];
     }
-  }
-  function isZh() {
-    return getLang() === 'zh';
-  }
-  function pad(original, replacement) {
-    var lead = (original.match(/^\s*/) || [''])[0];
-    var trail = (original.match(/\s*$/) || [''])[0];
-    return lead + replacement + trail;
-  }
-  // translate=false (English) restores original; translate=true maps EN->ZH.
-  function processText(node, translate) {
-    var parent = node.parentNode;
-    if (parent) {
-      var tag = parent.nodeName;
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
-    }
-    if (origText.has(node)) {
-      var original = origText.get(node);
-      if (translate) {
-        var key = original.trim();
-        if (Object.prototype.hasOwnProperty.call(DICT, key)) node.nodeValue = pad(original, DICT[key]);
-      } else {
-        node.nodeValue = original;
-        origText.delete(node);
-      }
-      return;
-    }
-    if (!translate) return;
-    var current = node.nodeValue;
-    var k = current ? current.trim() : '';
-    if (!k || !Object.prototype.hasOwnProperty.call(DICT, k)) return;
-    origText.set(node, current);
-    node.nodeValue = pad(current, DICT[k]);
-  }
-  function processAttr(el, translate) {
-    ['placeholder', 'title', 'aria-label', 'alt'].forEach(function (attr) {
-      if (!el.hasAttribute(attr)) return;
-      var map = origAttr.get(el);
-      if (!map) {
-        map = new Map();
-        origAttr.set(el, map);
-      }
-      if (!map.has(attr)) map.set(attr, el.getAttribute(attr) || '');
-      var original = map.get(attr) || '';
-      var key = original.trim();
-      if (translate && Object.prototype.hasOwnProperty.call(DICT, key)) el.setAttribute(attr, DICT[key]);
-      else el.setAttribute(attr, original);
+    buttons.forEach(button => {
+      button.lang = zh ? 'en' : 'zh-CN';
+      button.title = zh ? 'Switch to English (EN)' : '切换为简体中文';
+      button.setAttribute('aria-label', button.title);
+      button.querySelector('.lang-toggle-text').textContent = zh ? 'EN' : '中';
     });
-  }
-  function walk(root, translate) {
-    if (!root) return;
-    if (root.nodeType === 3) {
-      processText(root, translate);
-      return;
-    }
-    if (root.nodeType !== 1 && root.nodeType !== 11) return;
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    var n;
-    while ((n = walker.nextNode())) processText(n, translate);
-    if (root.nodeType === 1) processAttr(root, translate);
-    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label],[alt]') : [];
-    els.forEach(function (el) { processAttr(el, translate); });
-  }
-  function applyAll() {
-    if (typeof document === 'undefined' || !document.body) return;
-    walk(document.body, isZh());
-  }
-  function syncToggles() {
-    var zh = isZh();
-    var label = zh ? 'EN' : '中';
-    var title = zh ? 'Switch to English (L)' : '切换为简体中文 (L)';
-    ['lang-toggle', 'drawer-lang-toggle'].forEach(function(id) {
-      var btn = document.getElementById(id);
-      if (!btn) return;
-      btn.title = title;
-      btn.setAttribute('aria-label', title);
-      var textEl = btn.querySelector('.lang-toggle-text');
-      if (textEl) textEl.textContent = label;
-      else btn.textContent = label;
-    });
-    var a = document.getElementById('lang-select');
-    var b = document.getElementById('lang-select-drawer');
-    if (a) a.value = getLang();
-    if (b) b.value = getLang();
-  }
-  function toggleLang() {
-    setLang(isZh() ? 'en' : 'zh');
-  }
-  function setLang(lang) {
-    var next = normalize(lang);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch (e) {
-      /* ignore */
-    }
-    if (typeof document !== 'undefined') document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-    applyAll();
-    syncToggles();
     document.dispatchEvent(new CustomEvent('ah:lang-changed', { detail: next }));
   }
-  function init() {
-    applyAll();
-    syncToggles();
-    var a = document.getElementById('lang-select');
-    var b = document.getElementById('lang-select-drawer');
-    if (a) a.addEventListener('change', function (e) { setLang(e.target.value); });
-    if (b) b.addEventListener('change', function (e) { setLang(e.target.value); });
-    var observer = new MutationObserver(function (mutations) {
-      var translate = isZh();
-      if (!translate) return;
-      mutations.forEach(function (m) {
-        if (m.type === 'childList') m.addedNodes.forEach(function (node) { walk(node, true); });
-        else if (m.type === 'characterData') processText(m.target, true);
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  function setLang(value) {
+    applyLanguage(value);
+    try {
+      localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // The current page still works when storage is disabled.
+    }
   }
 
-  
-    window.addEventListener('storage', function (e) {
-      if (e.key === STORAGE_KEY && (e.newValue === 'zh' || e.newValue === 'en')) {
-        setLang(e.newValue);
-      }
-    });
+  function toggleLang() {
+    setLang(language === 'zh' ? 'en' : 'zh');
+  }
 
-  window.AcademicHomepageI18N = { getLang: getLang, setLang: setLang, isZh: isZh, toggleLang: toggleLang };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  buttons.forEach(button => button.addEventListener('click', toggleLang));
+  window.addEventListener('storage', event => {
+    if (event.key === STORAGE_KEY) applyLanguage(event.newValue);
+  });
+  window.AcademicHomepageI18N = {
+    getLang: () => language, isZh: () => language === 'zh', setLang, toggleLang
+  };
+  let saved;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch { /* Default to English. */ }
+  applyLanguage(saved);
 })();
