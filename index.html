@@ -658,36 +658,19 @@
         }
 
         .publication-doi {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            max-width: 100%;
-            min-height: 40px;
-            margin: -4px 0 2px;
-            padding: 0;
-            border: 0;
-            background: none;
             color: var(--color-text-muted);
-            font: inherit;
             font-size: 0.8rem;
-            text-align: left;
+            margin-bottom: 6px;
             overflow-wrap: anywhere;
+        }
+
+        .bibtex-copy {
+            font-family: inherit;
+            line-height: inherit;
+            width: 6.25em;
+            box-sizing: border-box;
             cursor: pointer;
-        }
-
-        .publication-doi i[hidden] {
-            display: none;
-        }
-
-        .publication-doi:hover,
-        .publication-doi:focus-visible,
-        .publication-doi [role="status"] {
-            color: var(--color-accent-hover);
-        }
-
-        .publication-doi:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 2px;
+            white-space: nowrap;
         }
 
         .patent-info {
@@ -1125,12 +1108,24 @@
                         <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/pii/S0925492726002763" target="_blank">Dynamic fusion of multi-pattern brain connectivity and community structures for multi-class classification of normal cognition, mild cognitive impairment, and Alzheimer’s disease</a></div>
                         <div class="publication-authors">Zhanbo Wu, Hongfang Han, Huiyang Wang, Lingyu Gu, Xingliang Xiong, Jing Wang, Wanjun Yu, Songwen Pei</div>
                         <div class="publication-venue">Psychiatry Research: Neuroimaging, 2027, 365: 112411.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1016/j.pscychresns.2026.112411</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1016/j.pscychresns.2026.112411</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2027-03">2027-03</time></span>
                             <span>Online: <time datetime="2026-12-04">2026-12-04</time></span>
                         </div>
                         <a href="PDF/wu2027dynamic.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wu2027dynamic,
+  author = {Wu, Zhanbo and Han, Hongfang and Wang, Huiyang and Gu, Lingyu and Xiong, Xingliang and Wang, Jing and Yu, Wanjun and Pei, Songwen},
+  title = {{Dynamic fusion of multi-pattern brain connectivity and community structures for multi-class classification of normal cognition, mild cognitive impairment, and Alzheimer's disease}},
+  journal = {Psychiatry Research: Neuroimaging},
+  year = {2027},
+  volume = {365},
+  pages = {112411},
+  doi = {10.1016/j.pscychresns.2026.112411}
+}
+                        </script>
                     </div>
 
                     <div class="year-header">2026</div>
@@ -1138,11 +1133,23 @@
                         <div class="publication-title" lang="en"><a href="https://www.medrxiv.org/content/10.64898/2026.11.30.26369257v1" target="_blank">Incremental value of routine blood markers for cognitive screening in Parkinson’s disease: a cross-cohort evaluation</a></div>
                         <div class="publication-authors">Jing Wang, Yanfang Chen, Kunpeng Xia</div>
                         <div class="publication-venue">medRxiv, 2026. Preprint, version 1.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.64898/2026.11.30.26369257</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.64898/2026.11.30.26369257</div>
                         <div class="publication-dates">
                             <span>Posted: <time datetime="2026-12-01">2026-12-01</time></span>
                         </div>
                         <a href="https://www.medrxiv.org/content/10.64898/2026.11.30.26369257v1.full.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@misc{wang2026incremental,
+  author = {Wang, Jing and Chen, Yanfang and Xia, Kunpeng},
+  title = {{Incremental value of routine blood markers for cognitive screening in Parkinson's disease: a cross-cohort evaluation}},
+  howpublished = {medRxiv},
+  year = {2026},
+  note = {Preprint, version 1},
+  url = {https://www.medrxiv.org/content/10.64898/2026.11.30.26369257v1},
+  doi = {10.64898/2026.11.30.26369257}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/pd-blood-cognitive-screening" class="resource-link-inline" target="_blank">Code</a>
                         <a href="https://www.medrxiv.org/content/medrxiv/early/2026/12/01/2026.11.30.26369257/DC1/embed/media-1.pdf" class="resource-link-inline" target="_blank">Supplementary materials</a>
                     </div>
@@ -1152,11 +1159,23 @@
                         <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1687925/full" target="_blank">Diagnostic classification of mild cognitive impairment in Parkinson's disease using subject-level stratified machine-learning analysis</a></div>
                         <div class="publication-authors">Jing Wang, Yanfang Chen, Xiao Xie, Pengwei Wang, Hang Hu, Hongfang Han, Lihan Wang, Li Zhang</div>
                         <div class="publication-venue">Frontiers in Aging Neuroscience, 2025, 17: 1687925.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3389/fnagi.2025.1687925</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3389/fnagi.2025.1687925</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-10-22">2025-10-22</time></span>
                         </div>
                         <a href="https://public-pages-files-2025.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1687925/pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2025diagnostic,
+  author = {Wang, Jing and Chen, Yanfang and Xie, Xiao and Wang, Pengwei and Hu, Hang and Han, Hongfang and Wang, Lihan and Zhang, Li},
+  title = {{Diagnostic classification of mild cognitive impairment in Parkinson's disease using subject-level stratified machine-learning analysis}},
+  journal = {Frontiers in Aging Neuroscience},
+  year = {2025},
+  volume = {17},
+  pages = {1687925},
+  doi = {10.3389/fnagi.2025.1687925}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/PD-MCI-Classification" class="resource-link-inline" target="_blank">Code</a>
                         <a href="https://www.frontiersin.org/api/v4/articles/1687925/file/Data_Sheet_1.pdf/1687925_data-sheet_1/1" class="resource-link-inline" target="_blank">Supplementary materials</a>
                     </div>
@@ -1164,34 +1183,73 @@
                         <div class="publication-title" lang="zh-CN"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.2097-583X.2025.03.007" target="_blank">基于贝叶斯优化的支持向量回归预测帕金森病严重程度研究</a></div>
                         <div class="publication-authors">Jing Wang, Pengwei Wang, Xiao Xie, Hongfang Han</div>
                         <div class="publication-venue">Journal of Xinyang Normal University (Natural Science Edition), 2025, 38(3): 297-303. (in Chinese)</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3969/j.issn.2097-583X.2025.03.007</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3969/j.issn.2097-583X.2025.03.007</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-07-10">2025-07-10</time></span>
                             <span>Online: <time datetime="2025-07-05">2025-07-05</time></span>
                         </div>
                         <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.2097-583X.2025.03.007.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2025bayesian,
+  author = {{王敬} and {王朋威} and {谢晓} and {韩红芳}},
+  title = {{基于贝叶斯优化的支持向量回归预测帕金森病严重程度研究}},
+  journal = {信阳师范大学学报（自然科学版）},
+  year = {2025},
+  volume = {38},
+  number = {3},
+  pages = {297--303},
+  doi = {10.3969/j.issn.2097-583X.2025.03.007}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/PD-regression-82subs" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2073-8994/17/2/151" target="_blank">Incorporating symmetric smooth regularizations into sparse logistic regression for classification and feature extraction</a></div>
                         <div class="publication-authors">Jing Wang, Xiao Xie, Pengwei Wang, Jian Sun, Yaochen Liu, Li Zhang</div>
                         <div class="publication-venue">Symmetry, 2025, 17(2): 151.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3390/sym17020151</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3390/sym17020151</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-01-21">2025-01-21</time></span>
                         </div>
                         <a href="https://mdpi-res.com/d_attachment/symmetry/symmetry-17-00151/article_deploy/symmetry-17-00151-v2.pdf?version=1737510233" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2025incorporating,
+  author = {Wang, Jing and Xie, Xiao and Wang, Pengwei and Sun, Jian and Liu, Yaochen and Zhang, Li},
+  title = {{Incorporating symmetric smooth regularizations into sparse logistic regression for classification and feature extraction}},
+  journal = {Symmetry},
+  year = {2025},
+  volume = {17},
+  number = {2},
+  pages = {151},
+  doi = {10.3390/sym17020151}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/LR-SS" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0323281" target="_blank">Robust sparse smooth principal component analysis for face reconstruction and recognition</a></div>
                         <div class="publication-authors">Jing Wang, Xiao Xie, Li Zhang, Jian Li, Hao Cai, Yan Feng</div>
                         <div class="publication-venue">PLOS ONE, 2025, 20(5): e0323281.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1371/journal.pone.0323281</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1371/journal.pone.0323281</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-05-27">2025-05-27</time></span>
                         </div>
                         <a href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0323281&type=printable" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2025robust,
+  author = {Wang, Jing and Xie, Xiao and Zhang, Li and Li, Jian and Cai, Hao and Feng, Yan},
+  title = {{Robust sparse smooth principal component analysis for face reconstruction and recognition}},
+  journal = {PLOS ONE},
+  year = {2025},
+  volume = {20},
+  number = {5},
+  pages = {e0323281},
+  doi = {10.1371/journal.pone.0323281}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/RSSPCA" class="resource-link-inline" target="_blank">Code</a>
                         <a href="https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0323281.s001" class="resource-link-inline" target="_blank">Supplementary materials</a>
                     </div>
@@ -1199,12 +1257,25 @@
                         <div class="publication-title" lang="en"><a href="https://journals.sagepub.com/doi/abs/10.1089/brain.2024.0032" target="_blank">Frontal Cortex Acts as Causality Transition Hub from Mirror Network to Mentalizing Network During Action Intention Understanding</a></div>
                         <div class="publication-authors">Li Zhang, Lei Zhang, Jing Wang, Yanmei Zhu</div>
                         <div class="publication-venue">Brain Connectivity, 2025, 15(1): 3-18.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1089/brain.2024.0032</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1089/brain.2024.0032</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-02">2025-02</time></span>
                             <span>Online: <time datetime="2024-11-27">2024-11-27</time></span>
                         </div>
                         <a href="PDF/zhang2025frontal.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{zhang2025frontal,
+  author = {Zhang, Li and Zhang, Lei and Wang, Jing and Zhu, Yanmei},
+  title = {{Frontal Cortex Acts as Causality Transition Hub from Mirror Network to Mentalizing Network During Action Intention Understanding}},
+  journal = {Brain Connectivity},
+  year = {2025},
+  volume = {15},
+  number = {1},
+  pages = {3--18},
+  doi = {10.1089/brain.2024.0032}
+}
+                        </script>
                     </div>
 
                     <div class="year-header">2024</div>
@@ -1217,6 +1288,19 @@
                             <span>Online: <time datetime="2024-02-01">2024-02-01</time></span>
                         </div>
                         <a href="https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2024generalized,
+  author = {Wang, Jing and Xie, Xiao and Zhang, Li and Chen, Xusheng and Yue, Hongzhou and Guo, Huaping},
+  title = {{Generalized Representation-based Classification by Lp-norm for Face Recognition}},
+  journal = {IAENG International Journal of Computer Science},
+  year = {2024},
+  volume = {51},
+  number = {2},
+  pages = {104--114},
+  url = {https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/GRC" class="resource-link-inline" target="_blank">Code</a>
                     </div>
 
@@ -1225,12 +1309,28 @@
                         <div class="publication-title" lang="en"><a href="https://link.springer.com/chapter/10.1007/978-981-99-1642-9_30" target="_blank">Causal Connectivity Transition from Action Observation to Mentalizing Network for Understanding Other's Action Intention</a></div>
                         <div class="publication-authors">Li Zhang, Jing Wang, Yanmei Zhu</div>
                         <div class="publication-venue">International Conference on Neural Information Processing (ICONIP 2022), Proceedings, Part V (CCIS 1792). Singapore: Springer Nature Singapore, 2023: 350-360.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1007/978-981-99-1642-9_30</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1007/978-981-99-1642-9_30</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2023-04-15">2023-04-15</time></span>
                             <span>Online: <time datetime="2023-04-14">2023-04-14</time></span>
                         </div>
                         <a href="PDF/zhang2023causal.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@inproceedings{zhang2023causal,
+  author = {Zhang, Li and Wang, Jing and Zhu, Yanmei},
+  title = {{Causal Connectivity Transition from Action Observation to Mentalizing Network for Understanding Other's Action Intention}},
+  booktitle = {Neural Information Processing},
+  series = {Communications in Computer and Information Science},
+  volume = {1792},
+  publisher = {Springer Nature Singapore},
+  address = {Singapore},
+  year = {2023},
+  pages = {350--360},
+  note = {ICONIP 2022, Part V},
+  doi = {10.1007/978-981-99-1642-9_30}
+}
+                        </script>
                     </div>
 
                     <div class="year-header">2022</div>
@@ -1238,55 +1338,120 @@
                         <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2076-3417/12/24/12913" target="_blank">Fusion of bilateral 2DPCA information for image reconstruction and recognition</a></div>
                         <div class="publication-authors">Jing Wang, Mengli Zhao, Xiao Xie, Li Zhang, Wenbo Zhu</div>
                         <div class="publication-venue">Applied Sciences, 2022, 12(24): 12913.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3390/app122412913</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3390/app122412913</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2022-12-15">2022-12-15</time></span>
                         </div>
                         <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-12913/article_deploy/applsci-12-12913-v2.pdf?version=1671519093" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2022fusion,
+  author = {Wang, Jing and Zhao, Mengli and Xie, Xiao and Zhang, Li and Zhu, Wenbo},
+  title = {{Fusion of bilateral 2DPCA information for image reconstruction and recognition}},
+  journal = {Applied Sciences},
+  year = {2022},
+  volume = {12},
+  number = {24},
+  pages = {12913},
+  doi = {10.3390/app122412913}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/DB2DPCA" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2076-3417/12/23/11967" target="_blank">A nested u-shaped residual codec network for strip steel defect detection</a></div>
                         <div class="publication-authors">Huaping Guo, Shanggui Zhan, Li Zhang, Wenbo Zhu, Yange Sun, Jing Wang</div>
                         <div class="publication-venue">Applied Sciences, 2022, 12(23): 11967.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3390/app122311967</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3390/app122311967</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2022-11-23">2022-11-23</time></span>
                         </div>
                         <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-11967/article_deploy/applsci-12-11967.pdf?version=1669208575" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{guo2022nested,
+  author = {Guo, Huaping and Zhan, Shanggui and Zhang, Li and Zhu, Wenbo and Sun, Yange and Wang, Jing},
+  title = {{A nested u-shaped residual codec network for strip steel defect detection}},
+  journal = {Applied Sciences},
+  year = {2022},
+  volume = {12},
+  number = {23},
+  pages = {11967},
+  doi = {10.3390/app122311967}
+}
+                        </script>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="zh-CN"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.1003-0972.2022.03.024" target="_blank">基于广义稀疏逻辑回归的全脑分类</a></div>
                         <div class="publication-authors">Jing Wang, Bao Zhang, Xiao Xie, Jian Li, Li Zhang, Huaping Guo</div>
                         <div class="publication-venue">Journal of Xinyang Normal University (Natural Science Edition), 2022, 35(3): 488-493. (in Chinese)</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3969/j.issn.1003-0972.2022.03.024</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3969/j.issn.1003-0972.2022.03.024</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2022-07-10">2022-07-10</time></span>
                             <span>Online: <time datetime="2022-07-18">2022-07-18</time></span>
                         </div>
                         <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2022.03.024.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2022classification,
+  author = {{王敬} and {张宝} and {谢晓} and {李健} and {张莉} and {郭华平}},
+  title = {{基于广义稀疏逻辑回归的全脑分类}},
+  journal = {信阳师范学院学报（自然科学版）},
+  year = {2022},
+  volume = {35},
+  number = {3},
+  pages = {488--493},
+  doi = {10.3969/j.issn.1003-0972.2022.03.024}
+}
+                        </script>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0JLxj7LQJ-QOAahlFpQDnSnlJkDPEDQJLWH1blMIwUtRXMWQt-A5dRfyFnzUT3gyTKR5jVjyxw4Ne0-ZLEiYHXb_aKeWQipXucooThLB1HvYeG5-VhEz8t6NbwABxyrJTOQWNrpMCl57Dom-Byf14IR5pEfNx39nnx4Vem3CGb_ng==&uniplatform=NZKPT&language=CHS" target="_blank">新工科背景下人工智能课程的教学改革</a></div>
                         <div class="publication-authors">Yan Feng, Lei You, Jian Li, Jing Wang</div>
                         <div class="publication-venue">Fujian Computer, 2022, 38(4): 118-120. (in Chinese)</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.16707/j.cnki.fjpc.2022.04.031</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.16707/j.cnki.fjpc.2022.04.031</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2022-04">2022-04</time></span>
                             <span>Online: <time datetime="2022-04-13">2022-04-13</time></span>
                         </div>
                         <a href="PDF/feng2022teaching.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{feng2022teaching,
+  author = {{冯岩} and {尤磊} and {李健} and {王敬}},
+  title = {{新工科背景下人工智能课程的教学改革}},
+  journal = {福建电脑},
+  year = {2022},
+  volume = {38},
+  number = {4},
+  pages = {118--120},
+  doi = {10.16707/j.cnki.fjpc.2022.04.031}
+}
+                        </script>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="zh-CN"><a href="https://crad.ict.ac.cn/cn/article/doi/10.7544/issn1000-1239.20200779" target="_blank">基于抖音共同联系人的群体用户关系分析</a></div>
                         <div class="publication-authors">Hongzhou Le, Shuilong He, Jing Wang</div>
                         <div class="publication-venue">Computer Research and Development, 2022, 59(4): 796-812. (in Chinese)</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.7544/issn1000-1239.20200779</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.7544/issn1000-1239.20200779</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2022-04-01">2022-04-01</time></span>
                             <span>Online: <time datetime="2021-06-01">2021-06-01</time></span>
                         </div>
                         <a href="PDF/yue2022analysis.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{le2022analysis,
+  author = {{乐洪舟} and {何水龙} and {王敬}},
+  title = {{基于抖音共同联系人的群体用户关系分析}},
+  journal = {计算机研究与发展},
+  year = {2022},
+  volume = {59},
+  number = {4},
+  pages = {796--812},
+  doi = {10.7544/issn1000-1239.20200779}
+}
+                        </script>
                     </div>
 
                     <div class="year-header">2021</div>
@@ -1294,34 +1459,71 @@
                         <div class="publication-title" lang="en"><a href="https://ieeexplore.ieee.org/document/9642176" target="_blank">Robot manipulator control via solving four-layered time-variant equations including linear, nonlinear equalities and inequalities</a></div>
                         <div class="publication-authors">Xinhui Zhu, Li Zhang, Yang Shi, Jing Wang, Jian Li</div>
                         <div class="publication-venue">International Conference on Intelligent Control and Information Processing (ICICIP 2021). IEEE, 2021: 416-421.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1109/ICICIP53388.2021.9642176</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1109/ICICIP53388.2021.9642176</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2021-12">2021-12</time></span>
                             <span>Online: <time datetime="2021-12-16">2021-12-16</time></span>
                         </div>
                         <a href="PDF/zhu2021robot.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@inproceedings{zhu2021robot,
+  author = {Zhu, Xinhui and Zhang, Li and Shi, Yang and Wang, Jing and Li, Jian},
+  title = {{Robot manipulator control via solving four-layered time-variant equations including linear, nonlinear equalities and inequalities}},
+  booktitle = {2021 11th International Conference on Intelligent Control and Information Processing (ICICIP)},
+  publisher = {IEEE},
+  year = {2021},
+  pages = {416--421},
+  doi = {10.1109/ICICIP53388.2021.9642176}
+}
+                        </script>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="zh-CN"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.1003-0972.2021.04.024" target="_blank">面向人群计数的对偶卷积神经网络</a></div>
                         <div class="publication-authors">Huaping Guo, Rui Wang, Jing Wang, Yange Sun, Jian Li, Meng Li</div>
                         <div class="publication-venue">Journal of Xinyang Normal University (Natural Science Edition), 2021, 34(4): 650-654. (in Chinese)</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3969/j.issn.1003-0972.2021.04.024</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3969/j.issn.1003-0972.2021.04.024</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2021-10-10">2021-10-10</time></span>
                             <span>Online: <time datetime="2021-10-20">2021-10-20</time></span>
                         </div>
                         <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2021.04.024.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{guo2021crowd,
+  author = {{郭华平} and {王锐} and {王敬} and {孙艳歌} and {李健} and {李萌}},
+  title = {{面向人群计数的对偶卷积神经网络}},
+  journal = {信阳师范学院学报（自然科学版）},
+  year = {2021},
+  volume = {34},
+  number = {4},
+  pages = {650--654},
+  doi = {10.3969/j.issn.1003-0972.2021.04.024}
+}
+                        </script>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/pii/S0307904X2100144X" target="_blank">Real-time robot manipulator tracking control as multilayered time-varying problem</a></div>
                         <div class="publication-authors">Jian Li, Xinhui Zhu, Yang Shi, Jing Wang, Huaping Guo</div>
                         <div class="publication-venue">Applied Mathematical Modelling, 2021, 96: 355-366.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1016/j.apm.2021.03.021</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1016/j.apm.2021.03.021</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2021-08">2021-08</time></span>
                             <span>Online: <time datetime="2021-03-17">2021-03-17</time></span>
                         </div>
                         <a href="PDF/li2021realtime.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{li2021realtime,
+  author = {Li, Jian and Zhu, Xinhui and Shi, Yang and Wang, Jing and Guo, Huaping},
+  title = {{Real-time robot manipulator tracking control as multilayered time-varying problem}},
+  journal = {Applied Mathematical Modelling},
+  year = {2021},
+  volume = {96},
+  pages = {355--366},
+  doi = {10.1016/j.apm.2021.03.021}
+}
+                        </script>
                     </div>
 
                     <div class="year-header">2020</div>
@@ -1329,12 +1531,25 @@
                         <div class="publication-title" lang="en"><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.25035" target="_blank">EEG source‐space synchrostate transitions and Markov modeling in the math‐gifted brain during a long‐chain reasoning task</a></div>
                         <div class="publication-authors">Li Zhang, John Q. Gan, Yanmei Zhu, Jing Wang, Haixian Wang</div>
                         <div class="publication-venue">Human Brain Mapping, 2020, 41(13): 3620-3636.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1002/hbm.25035</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1002/hbm.25035</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2020-09">2020-09</time></span>
                             <span>Online: <time datetime="2020-05-29">2020-05-29</time></span>
                         </div>
                         <a href="PDF/zhang2020eeg.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{zhang2020eeg,
+  author = {Zhang, Li and Gan, John Q. and Zhu, Yanmei and Wang, Jing and Wang, Haixian},
+  title = {{EEG source-space synchrostate transitions and Markov modeling in the math-gifted brain during a long-chain reasoning task}},
+  journal = {Human Brain Mapping},
+  year = {2020},
+  volume = {41},
+  number = {13},
+  pages = {3620--3636},
+  doi = {10.1002/hbm.25035}
+}
+                        </script>
                     </div>
 
                     <div class="year-header">2018</div>
@@ -1347,16 +1562,38 @@
                             <span>Online: <time datetime="2019-04-16">2019-04-16</time></span>
                         </div>
                         <a href="PDF/wang2018thesis.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@phdthesis{wang2018thesis,
+  author = {{王敬}},
+  title = {{基于静息态fMRI中超体素的全脑分割研究}},
+  school = {东南大学},
+  address = {南京},
+  year = {2018}
+}
+                        </script>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00166/full" target="_blank">Generation of individual whole-brain atlases with resting-state fMRI data using simultaneous graph computation and parcellation</a></div>
                         <div class="publication-authors">Jing Wang, Zhifeng Hao, Haixian Wang</div>
                         <div class="publication-venue">Frontiers in Human Neuroscience, 2018, 12: 166.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3389/fnhum.2018.00166</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3389/fnhum.2018.00166</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2018-05-04">2018-05-04</time></span>
                         </div>
                         <a href="https://public-pages-files-2025.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00166/pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2018generation,
+  author = {Wang, Jing and Hao, Zhifeng and Wang, Haixian},
+  title = {{Generation of individual whole-brain atlases with resting-state fMRI data using simultaneous graph computation and parcellation}},
+  journal = {Frontiers in Human Neuroscience},
+  year = {2018},
+  volume = {12},
+  pages = {166},
+  doi = {10.3389/fnhum.2018.00166}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/GWC" class="resource-link-inline" target="_blank">Code</a>
                         <a href="https://www.frontiersin.org/api/v4/articles/343198/file/Data_Sheet_1.PDF/343198_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline" target="_blank">Supplementary Materials</a>
                     </div>
@@ -1366,11 +1603,23 @@
                         <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00659/full" target="_blank">A supervoxel-based method for groupwise whole brain parcellation with resting-state fMRI data</a></div>
                         <div class="publication-authors">Jing Wang, Haixian Wang</div>
                         <div class="publication-venue">Frontiers in Human Neuroscience, 2016, 10: 659.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.3389/fnhum.2016.00659</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.3389/fnhum.2016.00659</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2016-12-27">2016-12-27</time></span>
                         </div>
                         <a href="https://public-pages-files-2025.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00659/pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2016supervoxel,
+  author = {Wang, Jing and Wang, Haixian},
+  title = {{A supervoxel-based method for groupwise whole brain parcellation with resting-state fMRI data}},
+  journal = {Frontiers in Human Neuroscience},
+  year = {2016},
+  volume = {10},
+  pages = {659},
+  doi = {10.3389/fnhum.2016.00659}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/SLIC" class="resource-link-inline" target="_blank">Code</a>
                         <a href="https://www.frontiersin.org/api/v4/articles/229127/file/Data_Sheet_1.PDF/229127_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline" target="_blank">Supplementary Materials</a>
                     </div>
@@ -1378,24 +1627,53 @@
                         <div class="publication-title" lang="en"><a href="https://link.springer.com/chapter/10.1007/978-3-319-46675-0_15" target="_blank">Parcellating whole brain for individuals by simple linear iterative clustering</a></div>
                         <div class="publication-authors">Jing Wang, Zilan Hu, Haixian Wang</div>
                         <div class="publication-venue">International Conference on Neural Information Processing (ICONIP 2016), Proceedings, Part III (LNCS 9949). Cham: Springer International Publishing, 2016: 131-139.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1007/978-3-319-46675-0_15</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1007/978-3-319-46675-0_15</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2016-09-29">2016-09-29</time></span>
                             <span>Online: <time datetime="2016-09-29">2016-09-29</time></span>
                         </div>
                         <a href="PDF/wang2016parcellating.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@inproceedings{wang2016parcellating,
+  author = {Wang, Jing and Hu, Zilan and Wang, Haixian},
+  title = {{Parcellating whole brain for individuals by simple linear iterative clustering}},
+  booktitle = {Neural Information Processing},
+  series = {Lecture Notes in Computer Science},
+  volume = {9949},
+  publisher = {Springer International Publishing},
+  address = {Cham},
+  year = {2016},
+  pages = {131--139},
+  note = {ICONIP 2016, Part III},
+  doi = {10.1007/978-3-319-46675-0_15}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/SLIC-individual" class="resource-link-inline" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://ieeexplore.ieee.org/document/7087369" target="_blank">Generalized 2-D principal component analysis by Lp-norm for image analysis</a></div>
                         <div class="publication-authors">Jing Wang</div>
                         <div class="publication-venue">IEEE Transactions on Cybernetics, 2016, 46(3): 792-803.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1109/TCYB.2015.2416274</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1109/TCYB.2015.2416274</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2016-03">2016-03</time></span>
                             <span>Online: <time datetime="2015-04-16">2015-04-16</time></span>
                         </div>
                         <a href="PDF/wang2016generalized.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang2016generalized,
+  author = {Wang, Jing},
+  title = {{Generalized 2-D principal component analysis by Lp-norm for image analysis}},
+  journal = {IEEE Transactions on Cybernetics},
+  year = {2016},
+  volume = {46},
+  number = {3},
+  pages = {792--803},
+  doi = {10.1109/TCYB.2015.2416274}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/G2DPCA" class="resource-link-inline" target="_blank">Code</a>
                     </div>
 
@@ -1404,12 +1682,24 @@
                         <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/abs/pii/S1746809412001334" target="_blank">L1-norm based discriminative spatial pattern for single-trial EEG classification</a></div>
                         <div class="publication-authors">Qin Tang, Jing Wang, Haixian Wang</div>
                         <div class="publication-venue">Biomedical Signal Processing and Control, 2014, 10: 313-321.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1016/j.bspc.2012.12.004</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1016/j.bspc.2012.12.004</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2014-03">2014-03</time></span>
                             <span>Online: <time datetime="2013-01-14">2013-01-14</time></span>
                         </div>
                         <a href="PDF/tang2014l1norm.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{tang2014l1norm,
+  author = {Tang, Qin and Wang, Jing and Wang, Haixian},
+  title = {{L1-norm based discriminative spatial pattern for single-trial EEG classification}},
+  journal = {Biomedical Signal Processing and Control},
+  year = {2014},
+  volume = {10},
+  pages = {313--321},
+  doi = {10.1016/j.bspc.2012.12.004}
+}
+                        </script>
                     </div>
 
                     <div class="year-header">2013</div>
@@ -1417,12 +1707,24 @@
                         <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/pii/S0893608013001640" target="_blank">2DPCA with L1-norm for simultaneously robust and sparse modelling</a></div>
                         <div class="publication-authors">Haixian Wang, Jing Wang</div>
                         <div class="publication-venue">Neural Networks, 2013, 46: 190-198.</div>
-                        <button type="button" class="publication-doi"><span>DOI: <span class="doi-value">10.1016/j.neunet.2013.06.002</span></span><i class="far fa-copy" aria-hidden="true"></i><span role="status"></span></button>
+                        <div class="publication-doi">DOI: 10.1016/j.neunet.2013.06.002</div>
                         <div class="publication-dates">
                             <span>Published: <time datetime="2013-10">2013-10</time></span>
                             <span>Online: <time datetime="2013-06-10">2013-06-10</time></span>
                         </div>
                         <a href="PDF/wang20132dpca.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <script type="text/plain" class="bibtex-data">
+@article{wang20132dpca,
+  author = {Wang, Haixian and Wang, Jing},
+  title = {{2DPCA with L1-norm for simultaneously robust and sparse modelling}},
+  journal = {Neural Networks},
+  year = {2013},
+  volume = {46},
+  pages = {190--198},
+  doi = {10.1016/j.neunet.2013.06.002}
+}
+                        </script>
                         <a href="https://github.com/yuzhounh/2DPCAL1-S" class="resource-link-inline" target="_blank">Code</a>
                     </div>
 
@@ -1796,38 +2098,29 @@
         var drawerItems = document.querySelectorAll('.drawer-nav-item');
         var drawerThemeToggle = document.getElementById('drawer-theme-toggle');
 
-        document.querySelectorAll('.publication-doi').forEach(function(button) {
-            const doi = button.querySelector('.doi-value').textContent;
-            const status = button.querySelector('[role="status"]');
-            const icon = button.querySelector('i');
+        document.querySelectorAll('.publication-item').forEach(function(item) {
+            const button = item.querySelector('.bibtex-copy');
+            const citation = item.querySelector('.bibtex-data').textContent.trim();
             let timer;
 
-            function reset() {
-                clearTimeout(timer);
-                status.textContent = '';
-                icon.hidden = false;
-            }
-
             function updateLabel() {
-                reset();
-                button.title = document.documentElement.lang === 'zh-CN' ? '复制 DOI' : 'Copy DOI';
-                button.setAttribute('aria-label', button.title + ' ' + doi);
+                clearTimeout(timer);
+                button.textContent = 'BibTeX';
+                button.title = document.documentElement.lang === 'zh-CN' ? '复制 BibTeX' : 'Copy BibTeX';
             }
 
             updateLabel();
             document.addEventListener('ah:lang-changed', updateLabel);
             button.addEventListener('click', async function() {
-                reset();
+                clearTimeout(timer);
+                const zh = document.documentElement.lang === 'zh-CN';
                 try {
-                    await navigator.clipboard.writeText(doi);
+                    await navigator.clipboard.writeText(citation);
+                    button.textContent = zh ? '已复制' : 'Copied';
                 } catch {
-                    window.prompt(document.documentElement.lang === 'zh-CN'
-                        ? '请手动复制 DOI' : 'Copy DOI manually', doi);
-                    return;
+                    button.textContent = zh ? '复制失败' : 'Failed';
                 }
-                icon.hidden = true;
-                status.textContent = document.documentElement.lang === 'zh-CN' ? '已复制' : 'Copied';
-                timer = setTimeout(reset, 1800);
+                timer = setTimeout(updateLabel, 1500);
             });
         });
 
