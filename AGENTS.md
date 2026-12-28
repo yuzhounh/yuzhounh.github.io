@@ -7,6 +7,12 @@
 - Netlify team `yuzhounh` deployments remain paused until 2026-10-21 15:00 Asia/Shanghai. General push/deploy requests do not override the hold.
 - After the reset, submit to Netlify at most once per project/site in any rolling 7-day (168-hour) period; accumulate updates. Production, preview, automatic and failed remote submissions share the limit. Use [skip netlify] on ordinary GitHub pushes, and follow the hub AGENTS.md and review/netlify_deployments.md for history and next eligible time. Other platforms continue normally; do not create an automatic weekly task.
 
+## Vibes 卡片按钮（2026-12-28 用户确定）
+
+- 所有项目都有 Code，固定排在第一位。仅有可访问站点的项目显示 Site，紧随 Code。Release、Greasy Fork 等其他入口随后排列。中英文、桌面和移动端顺序一致。
+- Code 和 Site 沿用同一紧凑资源按钮样式（当前约 29 CSS px 高），Site 不加蓝色实底或其他主按钮强调。保留卡片标题已有链接。
+- 新增卡片、样式优化或无障碍调整时均保留以上约定。除非用户明确要求改变，不得调换顺序、加高按钮或突出 Site。发布前检查所有卡片。
+
 ## Publications DOI 与 BibTeX 维护规则
 
 - 中英文主页共用同一份书目信息和呈现规则。新增或更新中英文期刊论文、会议论文、书籍章节、预印本等成果时，依据出版社、原文或注册机构核实该成果的 DOI。章节使用章节 DOI。
