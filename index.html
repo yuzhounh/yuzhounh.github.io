@@ -715,6 +715,9 @@
 
         .resource-link-inline {
             display: inline-block;
+            box-sizing: border-box;
+            height: 31px;
+            line-height: 23px;
             color: var(--color-accent);
             text-decoration: none;
             font-weight: 500;
@@ -829,6 +832,22 @@
             gap: 6px;
             margin-top: auto;
             padding-top: 12px;
+        }
+
+        .vibe-links .resource-link-inline {
+            box-sizing: border-box;
+            width: 64px;
+            padding-inline: 4px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .vibe-links .extension-link {
+            width: 80px;
+        }
+
+        .vibe-links .greasy-fork {
+            width: 96px;
         }
 
         .vibe-title {
@@ -1799,7 +1818,7 @@
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/page-trace" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://page-trace.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
-                            <a href="https://greasyfork.org/en/scripts/594363-pagetrace-web-memo-cloud-capture" class="resource-link-inline" target="_blank">Greasy Fork</a>
+                            <a href="https://greasyfork.org/en/scripts/594363-pagetrace-web-memo-cloud-capture" class="resource-link-inline greasy-fork" target="_blank">Greasy Fork</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="hotlist-hub">
@@ -1893,7 +1912,7 @@
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/timelens-chrome-extension" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/timelens-chrome-extension/releases" class="resource-link-inline" target="_blank">Release</a>
-                            <a href="https://chromewebstore.google.com/detail/idihkkiapagakajacljibnpekkfpiacm" class="resource-link-inline" target="_blank">Extension</a>
+                            <a href="https://chromewebstore.google.com/detail/idihkkiapagakajacljibnpekkfpiacm" class="resource-link-inline extension-link" target="_blank">Extension</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="light-mail">
@@ -2019,7 +2038,7 @@
                         <div class="vibe-subtitle" data-zh="适用于篡改猴（Tampermonkey）的用户脚本合集。">A collection of Tampermonkey userscripts.</div>
                         <div class="vibe-links">
                             <a href="https://github.com/yuzhounh/Tampermonkey-scripts" class="resource-link-inline" target="_blank">Code</a>
-                            <a href="https://greasyfork.org/en/users/1376154-yuzhounh" class="resource-link-inline" target="_blank">Greasy Fork</a>
+                            <a href="https://greasyfork.org/en/users/1376154-yuzhounh" class="resource-link-inline greasy-fork" target="_blank">Greasy Fork</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="Open-with-Antigravity">

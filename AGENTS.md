@@ -7,10 +7,25 @@
 - Netlify team `yuzhounh` deployments remain paused until 2026-10-21 15:00 Asia/Shanghai. General push/deploy requests do not override the hold.
 - After the reset, submit to Netlify at most once per project/site in any rolling 7-day (168-hour) period; accumulate updates. Production, preview, automatic and failed remote submissions share the limit. Use [skip netlify] on ordinary GitHub pushes, and follow the hub AGENTS.md and review/netlify_deployments.md for history and next eligible time. Other platforms continue normally; do not create an automatic weekly task.
 
+## Publications 与 Vibes 资源按钮尺寸（2026-12-28 用户确定）
+
+所有尺寸均为含边框的 CSS 像素，宽 × 高。中英文、浅深色和桌面、移动端共用相同尺寸。
+
+| 页面 | 按钮 | 尺寸 |
+| --- | --- | --- |
+| Publications 论文 | PDF、BibTeX、Code | 64 × 31 |
+| Publications 论文 | Supplementary materials | 171 × 31 |
+| Publications 专利 | PDF | 宽度随文字，高度 31 |
+| Vibes | Code、Site、Release | 64 × 31 |
+| Vibes | Extension | 80 × 31 |
+| Vibes | Greasy Fork | 96 × 31 |
+
+按钮文字居中，窄屏空间不足时整颗按钮换行。BibTeX 成功或失败反馈保持原尺寸。发布前核对两种语言的实际尺寸和窄屏显示。
+
 ## Vibes 卡片按钮（2026-12-28 用户确定）
 
 - 所有项目都有 Code，固定排在第一位。仅有可访问站点的项目显示 Site，紧随 Code。Release、Greasy Fork 等其他入口随后排列。中英文、桌面和移动端顺序一致。
-- Code 和 Site 沿用同一紧凑资源按钮样式（当前约 29 CSS px 高），Site 不加蓝色实底或其他主按钮强调。保留卡片标题已有链接。
+- Code 和 Site 沿用同一紧凑资源按钮样式，Site 不加蓝色实底或其他主按钮强调。保留卡片标题已有链接。
 - 新增卡片、样式优化或无障碍调整时均保留以上约定。除非用户明确要求改变，不得调换顺序、加高按钮或突出 Site。发布前检查所有卡片。
 
 ## Publications DOI 与 BibTeX 维护规则
