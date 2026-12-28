@@ -7,3 +7,10 @@
 - Netlify team `yuzhounh` deployments remain paused until 2026-10-21 15:00 Asia/Shanghai. General push/deploy requests do not override the hold.
 - After the reset, submit to Netlify at most once per project/site in any rolling 7-day (168-hour) period; accumulate updates. Production, preview, automatic and failed remote submissions share the limit. Use [skip netlify] on ordinary GitHub pushes, and follow the hub AGENTS.md and review/netlify_deployments.md for history and next eligible time. Other platforms continue normally; do not create an automatic weekly task.
 
+## Publications DOI 维护规则
+
+- 中英文主页共用同一份书目信息和呈现规则。新增或更新中英文期刊论文、会议论文、书籍章节、预印本等成果时，依据出版社、原文或注册机构核实该成果的 DOI。章节使用章节 DOI。
+- 有 DOI 的条目都展示。无 DOI 或尚未核实的条目省略整行，不放占位符，不推测编号。
+- 保留论文标题原链接。在出版信息之后、日期之前单独放置可点击、可复制的完整 https://doi.org/… 链接，显示文字与目标地址一致。
+- 链接字号略小于出版信息，采用低调的链接色，不做成按钮。检查浅色、深色和手机窄屏换行。
+- 预印本保留平台、版本和发布日期，版本链接与 DOI 分开维护。正式发表后合并为一条，以正式出版信息和 DOI 为主，在资源区保留 Preprint 链接，不重复计数。
