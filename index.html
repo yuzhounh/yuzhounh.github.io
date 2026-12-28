@@ -161,6 +161,11 @@
             flex-shrink: 0;
         }
 
+        html:not([data-theme="dark"]) .theme-sun,
+        [data-theme="dark"] .theme-moon {
+            display: none;
+        }
+
         .theme-toggle:hover {
             background: var(--color-item-hover);
             color: var(--color-accent);
@@ -664,13 +669,23 @@
             overflow-wrap: anywhere;
         }
 
+        .publication-item .primary-resource,
+        .publication-item .supplementary-resource {
+            box-sizing: border-box;
+            width: 64px;
+            padding-inline: 4px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .publication-item .supplementary-resource {
+            width: 171px;
+        }
+
         .bibtex-copy {
             font-family: inherit;
             line-height: inherit;
-            width: 6.25em;
-            box-sizing: border-box;
             cursor: pointer;
-            white-space: nowrap;
         }
 
         .patent-info {
@@ -849,7 +864,7 @@
             text-align: center;
             padding: 20px 32px;
             font-size: 0.85rem;
-            color: var(--color-text-light);
+            color: var(--color-text-muted);
             border-top: 1px solid var(--color-border);
             background: var(--color-border-light);
         }
@@ -973,11 +988,6 @@
             color: var(--color-accent);
             border-color: var(--color-accent);
         }
-        .lang-toggle-text {
-            font-size: 0.82rem;
-            font-weight: 800;
-            line-height: 1;
-        }
     </style>
 </head>
 <body>
@@ -991,10 +1001,10 @@
                     </div>
                     <div class="header-actions">
                         <button type="button" class="lang-toggle-btn" id="lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">
-                            <span class="lang-toggle-text">中</span>
+                            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M8 2v3m3.5 0Q10 13 2 17M4 8q2 4 6 6M12 21l5-13 5 13m-8-5h6"/></svg>
                         </button>
                         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-                            <i class="fas fa-moon"></i>
+                            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
                         </button>
                         <button class="hamburger" id="hamburger" aria-controls="drawer-panel" aria-expanded="false" aria-label="Toggle menu" title="Toggle navigation menu">
                             <span></span>
@@ -1113,8 +1123,8 @@
                             <span>Published: <time datetime="2027-03">2027-03</time></span>
                             <span>Online: <time datetime="2026-12-04">2026-12-04</time></span>
                         </div>
-                        <a href="PDF/wu2027dynamic.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/wu2027dynamic.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wu2027dynamic,
   author = {Wu, Zhanbo and Han, Hongfang and Wang, Huiyang and Gu, Lingyu and Xiong, Xingliang and Wang, Jing and Yu, Wanjun and Pei, Songwen},
@@ -1137,8 +1147,8 @@
                         <div class="publication-dates">
                             <span>Posted: <time datetime="2026-12-01">2026-12-01</time></span>
                         </div>
-                        <a href="https://www.medrxiv.org/content/10.64898/2026.11.30.26369257v1.full.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://www.medrxiv.org/content/10.64898/2026.11.30.26369257v1.full.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @misc{wang2026incremental,
   author = {Wang, Jing and Chen, Yanfang and Xia, Kunpeng},
@@ -1150,8 +1160,8 @@
   doi = {10.64898/2026.11.30.26369257}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/pd-blood-cognitive-screening" class="resource-link-inline" target="_blank">Code</a>
-                        <a href="https://www.medrxiv.org/content/medrxiv/early/2026/12/01/2026.11.30.26369257/DC1/embed/media-1.pdf" class="resource-link-inline" target="_blank">Supplementary materials</a>
+                        <a href="https://github.com/yuzhounh/pd-blood-cognitive-screening" class="resource-link-inline primary-resource" target="_blank">Code</a>
+                        <a href="https://www.medrxiv.org/content/medrxiv/early/2026/12/01/2026.11.30.26369257/DC1/embed/media-1.pdf" class="resource-link-inline supplementary-resource" target="_blank">Supplementary materials</a>
                     </div>
 
                     <div class="year-header">2025</div>
@@ -1163,8 +1173,8 @@
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-10-22">2025-10-22</time></span>
                         </div>
-                        <a href="https://public-pages-files-2025.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1687925/pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://public-pages-files-2025.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1687925/pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2025diagnostic,
   author = {Wang, Jing and Chen, Yanfang and Xie, Xiao and Wang, Pengwei and Hu, Hang and Han, Hongfang and Wang, Lihan and Zhang, Li},
@@ -1176,8 +1186,8 @@
   doi = {10.3389/fnagi.2025.1687925}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/PD-MCI-Classification" class="resource-link-inline" target="_blank">Code</a>
-                        <a href="https://www.frontiersin.org/api/v4/articles/1687925/file/Data_Sheet_1.pdf/1687925_data-sheet_1/1" class="resource-link-inline" target="_blank">Supplementary materials</a>
+                        <a href="https://github.com/yuzhounh/PD-MCI-Classification" class="resource-link-inline primary-resource" target="_blank">Code</a>
+                        <a href="https://www.frontiersin.org/api/v4/articles/1687925/file/Data_Sheet_1.pdf/1687925_data-sheet_1/1" class="resource-link-inline supplementary-resource" target="_blank">Supplementary materials</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="zh-CN"><a href="http://journal.xynu.edu.cn/article/doi/10.3969/j.issn.2097-583X.2025.03.007" target="_blank">基于贝叶斯优化的支持向量回归预测帕金森病严重程度研究</a></div>
@@ -1188,8 +1198,8 @@
                             <span>Published: <time datetime="2025-07-10">2025-07-10</time></span>
                             <span>Online: <time datetime="2025-07-05">2025-07-05</time></span>
                         </div>
-                        <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.2097-583X.2025.03.007.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.2097-583X.2025.03.007.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2025bayesian,
   author = {{王敬} and {王朋威} and {谢晓} and {韩红芳}},
@@ -1202,7 +1212,7 @@
   doi = {10.3969/j.issn.2097-583X.2025.03.007}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/PD-regression-82subs" class="resource-link-inline" target="_blank">Code</a>
+                        <a href="https://github.com/yuzhounh/PD-regression-82subs" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2073-8994/17/2/151" target="_blank">Incorporating symmetric smooth regularizations into sparse logistic regression for classification and feature extraction</a></div>
@@ -1212,8 +1222,8 @@
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-01-21">2025-01-21</time></span>
                         </div>
-                        <a href="https://mdpi-res.com/d_attachment/symmetry/symmetry-17-00151/article_deploy/symmetry-17-00151-v2.pdf?version=1737510233" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://mdpi-res.com/d_attachment/symmetry/symmetry-17-00151/article_deploy/symmetry-17-00151-v2.pdf?version=1737510233" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2025incorporating,
   author = {Wang, Jing and Xie, Xiao and Wang, Pengwei and Sun, Jian and Liu, Yaochen and Zhang, Li},
@@ -1226,7 +1236,7 @@
   doi = {10.3390/sym17020151}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/LR-SS" class="resource-link-inline" target="_blank">Code</a>
+                        <a href="https://github.com/yuzhounh/LR-SS" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0323281" target="_blank">Robust sparse smooth principal component analysis for face reconstruction and recognition</a></div>
@@ -1236,8 +1246,8 @@
                         <div class="publication-dates">
                             <span>Published: <time datetime="2025-05-27">2025-05-27</time></span>
                         </div>
-                        <a href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0323281&type=printable" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0323281&type=printable" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2025robust,
   author = {Wang, Jing and Xie, Xiao and Zhang, Li and Li, Jian and Cai, Hao and Feng, Yan},
@@ -1250,8 +1260,8 @@
   doi = {10.1371/journal.pone.0323281}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/RSSPCA" class="resource-link-inline" target="_blank">Code</a>
-                        <a href="https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0323281.s001" class="resource-link-inline" target="_blank">Supplementary materials</a>
+                        <a href="https://github.com/yuzhounh/RSSPCA" class="resource-link-inline primary-resource" target="_blank">Code</a>
+                        <a href="https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0323281.s001" class="resource-link-inline supplementary-resource" target="_blank">Supplementary materials</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://journals.sagepub.com/doi/abs/10.1089/brain.2024.0032" target="_blank">Frontal Cortex Acts as Causality Transition Hub from Mirror Network to Mentalizing Network During Action Intention Understanding</a></div>
@@ -1262,8 +1272,8 @@
                             <span>Published: <time datetime="2025-02">2025-02</time></span>
                             <span>Online: <time datetime="2024-11-27">2024-11-27</time></span>
                         </div>
-                        <a href="PDF/zhang2025frontal.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/zhang2025frontal.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{zhang2025frontal,
   author = {Zhang, Li and Zhang, Lei and Wang, Jing and Zhu, Yanmei},
@@ -1287,8 +1297,8 @@
                             <span>Published: <time datetime="2024-02">2024-02</time></span>
                             <span>Online: <time datetime="2024-02-01">2024-02-01</time></span>
                         </div>
-                        <a href="https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2024generalized,
   author = {Wang, Jing and Xie, Xiao and Zhang, Li and Chen, Xusheng and Yue, Hongzhou and Guo, Huaping},
@@ -1301,7 +1311,7 @@
   url = {https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/GRC" class="resource-link-inline" target="_blank">Code</a>
+                        <a href="https://github.com/yuzhounh/GRC" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
 
                     <div class="year-header">2023</div>
@@ -1314,8 +1324,8 @@
                             <span>Published: <time datetime="2023-04-15">2023-04-15</time></span>
                             <span>Online: <time datetime="2023-04-14">2023-04-14</time></span>
                         </div>
-                        <a href="PDF/zhang2023causal.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/zhang2023causal.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @inproceedings{zhang2023causal,
   author = {Zhang, Li and Wang, Jing and Zhu, Yanmei},
@@ -1342,8 +1352,8 @@
                         <div class="publication-dates">
                             <span>Published: <time datetime="2022-12-15">2022-12-15</time></span>
                         </div>
-                        <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-12913/article_deploy/applsci-12-12913-v2.pdf?version=1671519093" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-12913/article_deploy/applsci-12-12913-v2.pdf?version=1671519093" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2022fusion,
   author = {Wang, Jing and Zhao, Mengli and Xie, Xiao and Zhang, Li and Zhu, Wenbo},
@@ -1356,7 +1366,7 @@
   doi = {10.3390/app122412913}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/DB2DPCA" class="resource-link-inline" target="_blank">Code</a>
+                        <a href="https://github.com/yuzhounh/DB2DPCA" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2076-3417/12/23/11967" target="_blank">A nested u-shaped residual codec network for strip steel defect detection</a></div>
@@ -1366,8 +1376,8 @@
                         <div class="publication-dates">
                             <span>Published: <time datetime="2022-11-23">2022-11-23</time></span>
                         </div>
-                        <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-11967/article_deploy/applsci-12-11967.pdf?version=1669208575" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-11967/article_deploy/applsci-12-11967.pdf?version=1669208575" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{guo2022nested,
   author = {Guo, Huaping and Zhan, Shanggui and Zhang, Li and Zhu, Wenbo and Sun, Yange and Wang, Jing},
@@ -1390,8 +1400,8 @@
                             <span>Published: <time datetime="2022-07-10">2022-07-10</time></span>
                             <span>Online: <time datetime="2022-07-18">2022-07-18</time></span>
                         </div>
-                        <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2022.03.024.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2022.03.024.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2022classification,
   author = {{王敬} and {张宝} and {谢晓} and {李健} and {张莉} and {郭华平}},
@@ -1414,8 +1424,8 @@
                             <span>Published: <time datetime="2022-04">2022-04</time></span>
                             <span>Online: <time datetime="2022-04-13">2022-04-13</time></span>
                         </div>
-                        <a href="PDF/feng2022teaching.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/feng2022teaching.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{feng2022teaching,
   author = {{冯岩} and {尤磊} and {李健} and {王敬}},
@@ -1438,8 +1448,8 @@
                             <span>Published: <time datetime="2022-04-01">2022-04-01</time></span>
                             <span>Online: <time datetime="2021-06-01">2021-06-01</time></span>
                         </div>
-                        <a href="PDF/yue2022analysis.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/yue2022analysis.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{le2022analysis,
   author = {{乐洪舟} and {何水龙} and {王敬}},
@@ -1464,8 +1474,8 @@
                             <span>Published: <time datetime="2021-12">2021-12</time></span>
                             <span>Online: <time datetime="2021-12-16">2021-12-16</time></span>
                         </div>
-                        <a href="PDF/zhu2021robot.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/zhu2021robot.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @inproceedings{zhu2021robot,
   author = {Zhu, Xinhui and Zhang, Li and Shi, Yang and Wang, Jing and Li, Jian},
@@ -1487,8 +1497,8 @@
                             <span>Published: <time datetime="2021-10-10">2021-10-10</time></span>
                             <span>Online: <time datetime="2021-10-20">2021-10-20</time></span>
                         </div>
-                        <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2021.04.024.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="http://journal.xynu.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1003-0972.2021.04.024.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{guo2021crowd,
   author = {{郭华平} and {王锐} and {王敬} and {孙艳歌} and {李健} and {李萌}},
@@ -1511,8 +1521,8 @@
                             <span>Published: <time datetime="2021-08">2021-08</time></span>
                             <span>Online: <time datetime="2021-03-17">2021-03-17</time></span>
                         </div>
-                        <a href="PDF/li2021realtime.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/li2021realtime.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{li2021realtime,
   author = {Li, Jian and Zhu, Xinhui and Shi, Yang and Wang, Jing and Guo, Huaping},
@@ -1536,8 +1546,8 @@
                             <span>Published: <time datetime="2020-09">2020-09</time></span>
                             <span>Online: <time datetime="2020-05-29">2020-05-29</time></span>
                         </div>
-                        <a href="PDF/zhang2020eeg.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/zhang2020eeg.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{zhang2020eeg,
   author = {Zhang, Li and Gan, John Q. and Zhu, Yanmei and Wang, Jing and Wang, Haixian},
@@ -1561,8 +1571,8 @@
                             <span>Published: <time datetime="2018-09">2018-09</time></span>
                             <span>Online: <time datetime="2019-04-16">2019-04-16</time></span>
                         </div>
-                        <a href="PDF/wang2018thesis.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/wang2018thesis.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @phdthesis{wang2018thesis,
   author = {{王敬}},
@@ -1581,8 +1591,8 @@
                         <div class="publication-dates">
                             <span>Published: <time datetime="2018-05-04">2018-05-04</time></span>
                         </div>
-                        <a href="https://public-pages-files-2025.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00166/pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://public-pages-files-2025.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2018.00166/pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2018generation,
   author = {Wang, Jing and Hao, Zhifeng and Wang, Haixian},
@@ -1594,8 +1604,8 @@
   doi = {10.3389/fnhum.2018.00166}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/GWC" class="resource-link-inline" target="_blank">Code</a>
-                        <a href="https://www.frontiersin.org/api/v4/articles/343198/file/Data_Sheet_1.PDF/343198_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline" target="_blank">Supplementary Materials</a>
+                        <a href="https://github.com/yuzhounh/GWC" class="resource-link-inline primary-resource" target="_blank">Code</a>
+                        <a href="https://www.frontiersin.org/api/v4/articles/343198/file/Data_Sheet_1.PDF/343198_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline supplementary-resource" target="_blank">Supplementary Materials</a>
                     </div>
 
                     <div class="year-header">2016</div>
@@ -1607,8 +1617,8 @@
                         <div class="publication-dates">
                             <span>Published: <time datetime="2016-12-27">2016-12-27</time></span>
                         </div>
-                        <a href="https://public-pages-files-2025.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00659/pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="https://public-pages-files-2025.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00659/pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2016supervoxel,
   author = {Wang, Jing and Wang, Haixian},
@@ -1620,8 +1630,8 @@
   doi = {10.3389/fnhum.2016.00659}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/SLIC" class="resource-link-inline" target="_blank">Code</a>
-                        <a href="https://www.frontiersin.org/api/v4/articles/229127/file/Data_Sheet_1.PDF/229127_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline" target="_blank">Supplementary Materials</a>
+                        <a href="https://github.com/yuzhounh/SLIC" class="resource-link-inline primary-resource" target="_blank">Code</a>
+                        <a href="https://www.frontiersin.org/api/v4/articles/229127/file/Data_Sheet_1.PDF/229127_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline supplementary-resource" target="_blank">Supplementary Materials</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://link.springer.com/chapter/10.1007/978-3-319-46675-0_15" target="_blank">Parcellating whole brain for individuals by simple linear iterative clustering</a></div>
@@ -1632,8 +1642,8 @@
                             <span>Published: <time datetime="2016-09-29">2016-09-29</time></span>
                             <span>Online: <time datetime="2016-09-29">2016-09-29</time></span>
                         </div>
-                        <a href="PDF/wang2016parcellating.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/wang2016parcellating.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @inproceedings{wang2016parcellating,
   author = {Wang, Jing and Hu, Zilan and Wang, Haixian},
@@ -1649,7 +1659,7 @@
   doi = {10.1007/978-3-319-46675-0_15}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/SLIC-individual" class="resource-link-inline" target="_blank">Code</a>
+                        <a href="https://github.com/yuzhounh/SLIC-individual" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://ieeexplore.ieee.org/document/7087369" target="_blank">Generalized 2-D principal component analysis by Lp-norm for image analysis</a></div>
@@ -1660,8 +1670,8 @@
                             <span>Published: <time datetime="2016-03">2016-03</time></span>
                             <span>Online: <time datetime="2015-04-16">2015-04-16</time></span>
                         </div>
-                        <a href="PDF/wang2016generalized.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/wang2016generalized.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang2016generalized,
   author = {Wang, Jing},
@@ -1674,7 +1684,7 @@
   doi = {10.1109/TCYB.2015.2416274}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/G2DPCA" class="resource-link-inline" target="_blank">Code</a>
+                        <a href="https://github.com/yuzhounh/G2DPCA" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
 
                     <div class="year-header">2014</div>
@@ -1687,8 +1697,8 @@
                             <span>Published: <time datetime="2014-03">2014-03</time></span>
                             <span>Online: <time datetime="2013-01-14">2013-01-14</time></span>
                         </div>
-                        <a href="PDF/tang2014l1norm.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/tang2014l1norm.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{tang2014l1norm,
   author = {Tang, Qin and Wang, Jing and Wang, Haixian},
@@ -1712,8 +1722,8 @@
                             <span>Published: <time datetime="2013-10">2013-10</time></span>
                             <span>Online: <time datetime="2013-06-10">2013-06-10</time></span>
                         </div>
-                        <a href="PDF/wang20132dpca.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                        <button type="button" class="resource-link-inline bibtex-copy" aria-live="polite">BibTeX</button>
+                        <a href="PDF/wang20132dpca.pdf" class="resource-link-inline primary-resource" target="_blank">PDF</a>
+                        <button type="button" class="resource-link-inline primary-resource bibtex-copy" aria-live="polite">BibTeX</button>
                         <script type="text/plain" class="bibtex-data">
 @article{wang20132dpca,
   author = {Wang, Haixian and Wang, Jing},
@@ -1725,7 +1735,7 @@
   doi = {10.1016/j.neunet.2013.06.002}
 }
                         </script>
-                        <a href="https://github.com/yuzhounh/2DPCAL1-S" class="resource-link-inline" target="_blank">Code</a>
+                        <a href="https://github.com/yuzhounh/2DPCAL1-S" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
 
                 </section>
@@ -1776,8 +1786,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="简洁的每日起始页，汇集天气、古诗词、时令植物、健康提醒和个人纪念日，可按需开启云同步。">A calm daily homepage with weather, classical poetry, seasonal plants, wellness reminders, personal dates, and optional cloud sync.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/day-garden" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Code</a>
                             <a href="https://day-garden.pages.dev/" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Site</a>
+                            <a href="https://github.com/yuzhounh/day-garden" class="resource-link-inline" target="_blank" rel="noopener noreferrer">Code</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="page-trace">
@@ -1787,8 +1797,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="用轻量级浏览器脚本随手记录笔记、摘录网页内容，通过 Firestore 同步，在管理面板中统一整理。">Web memo & cloud capture: lightweight userscript quick notes with Firestore sync and management dashboard.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/page-trace" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://page-trace.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
+                            <a href="https://github.com/yuzhounh/page-trace" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://greasyfork.org/en/scripts/594363-pagetrace-web-memo-cloud-capture" class="resource-link-inline" target="_blank">Greasy Fork</a>
                         </div>
                     </div>
@@ -1799,8 +1809,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="用卡片集中展示新闻、社交、科技、开发者社区、视频、音乐、财经和体育等平台的实时热榜。">Real-time hotlists from news, social, tech, developer, video, music, finance, and sports platforms in one card wall.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/hotlist-hub" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://hotlist-hub.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
+                            <a href="https://github.com/yuzhounh/hotlist-hub" class="resource-link-inline" target="_blank">Code</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="ai-resource-hub">
@@ -1810,8 +1820,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="汇集 AI 工具、API 控制台入口和智能体生态图谱的静态导航站。">AI tools, API consoles, and Agent ecosystem map in one static resource hub.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/ai-resource-hub" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://ai-resource-hub.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
+                            <a href="https://github.com/yuzhounh/ai-resource-hub" class="resource-link-inline" target="_blank">Code</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="journal-quartile-index">
@@ -1821,8 +1831,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="查询 2021–2026 年 JCR 期刊影响因子和分区，按学科浏览期刊，查看历年变化，支持 Firebase 同步。">Multi-year JCR impact factor &amp; quartile index (2021–2026): search journals, browse categories, history trends, and Firebase sync.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/journal-quartile-index" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://journal-quartile-index.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
+                            <a href="https://github.com/yuzhounh/journal-quartile-index" class="resource-link-inline" target="_blank">Code</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="english-word-master">
@@ -1832,9 +1842,9 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="借助 AI 学习英语词汇，支持文本分析、词形还原、词汇测验、错题复习和 Firebase 同步。">AI-powered vocabulary learning: text analysis, lemmatization, quizzes, mistake review, and Firebase sync.</div>
                         <div class="vibe-links">
+                            <a href="https://english-word-master.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
                             <a href="https://github.com/yuzhounh/english-word-master" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/english-word-master/releases" class="resource-link-inline" target="_blank">Release</a>
-                            <a href="https://english-word-master.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="music-collection">
@@ -1844,8 +1854,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="导出并合并网易云音乐和酷我音乐的歌单，去除重复歌曲，按类别整理后生成静态展示网站。">Export, merge, deduplicate, categorize NetEase and Kuwo playlists, and display them as a static site.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/music-collection" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://music-collection.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
+                            <a href="https://github.com/yuzhounh/music-collection" class="resource-link-inline" target="_blank">Code</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="douban-movies-ranking">
@@ -1855,8 +1865,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="采集豆瓣电影榜单数据，按对数算法计算影片热度并排名。">Douban movie list crawler and logarithmic popularity ranking.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/douban-movies-ranking" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://douban-movies-ranking.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
+                            <a href="https://github.com/yuzhounh/douban-movies-ranking" class="resource-link-inline" target="_blank">Code</a>
                         </div>
                     </div>
                     <div class="vibe-item" data-repo="douban-books-ranking">
@@ -1866,8 +1876,8 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="按标签、书单和丛书查看豆瓣图书排名。">Douban book tags, lists, and series rankings.</div>
                         <div class="vibe-links">
-                            <a href="https://github.com/yuzhounh/douban-books-ranking" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://douban-books-ranking.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
+                            <a href="https://github.com/yuzhounh/douban-books-ranking" class="resource-link-inline" target="_blank">Code</a>
                         </div>
                     </div>
                     </div>
@@ -1992,9 +2002,9 @@
                         </div>
                         <div class="vibe-subtitle" data-zh="优先在本地保存笔记的轻量级应用，适用于 Windows、网页和 Android，支持 SQLite FTS5 全文检索、富文本、KaTeX 公式和云同步。">Local-first lightweight note app for Windows, Web, and Android with SQLite FTS5 search, rich text, KaTeX formulas, and cloud sync.</div>
                         <div class="vibe-links">
+                            <a href="https://light-note.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
                             <a href="https://github.com/yuzhounh/light-note" class="resource-link-inline" target="_blank">Code</a>
                             <a href="https://github.com/yuzhounh/light-note/releases" class="resource-link-inline" target="_blank">Release</a>
-                            <a href="https://light-note.pages.dev/" class="resource-link-inline" target="_blank">Site</a>
                         </div>
                     </div>
                     </div>
@@ -2073,13 +2083,13 @@
             <div class="drawer-theme-row">
                 <span class="drawer-theme-label">Language</span>
                 <button type="button" class="lang-toggle-btn" id="drawer-lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">
-                    <span class="lang-toggle-text">中</span>
+                    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M8 2v3m3.5 0Q10 13 2 17M4 8q2 4 6 6M12 21l5-13 5 13m-8-5h6"/></svg>
                 </button>
             </div>
             <div class="drawer-theme-row">
                 <span class="drawer-theme-label">Theme</span>
                 <button class="theme-toggle" id="drawer-theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
-                    <i class="fas fa-moon"></i>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
                 </button>
             </div>
         </div>
@@ -2128,10 +2138,6 @@
         function updateThemeUI(isDark) {
             [themeToggleBtn, drawerThemeToggle].forEach(function(btn) {
                 if (!btn) return;
-                var icon = btn.querySelector('i');
-                if (icon) {
-                    icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-                }
                 var label = document.documentElement.lang === 'zh-CN'
                     ? (isDark ? '切换到浅色模式' : '切换到深色模式')
                     : (isDark ? 'Switch to light mode' : 'Switch to dark mode');
@@ -2452,6 +2458,6 @@
         if (document.getElementById('tab-vibes').classList.contains('active')) loadVibeIconsOnce();
     })();
     </script>
-    <script src="i18n.js?v=20261212-1"></script>
+    <script src="i18n.js?v=20261228-1"></script>
 </body>
 </html>

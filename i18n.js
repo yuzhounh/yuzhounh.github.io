@@ -78,11 +78,16 @@
     for (const entry of translations) {
       if (entry.node[entry.property] !== entry[next]) entry.node[entry.property] = entry[next];
     }
+    document.querySelectorAll('.vibe-item').forEach(card => {
+      const project = card.querySelector('.vibe-title').textContent.trim();
+      card.querySelectorAll('.vibe-links a').forEach(link => {
+        link.setAttribute('aria-label', link.textContent.trim() + ' · ' + project);
+      });
+    });
     buttons.forEach(button => {
       button.lang = zh ? 'en' : 'zh-CN';
       button.title = zh ? 'Switch to English (EN)' : '切换为简体中文';
       button.setAttribute('aria-label', button.title);
-      button.querySelector('.lang-toggle-text').textContent = zh ? 'EN' : '中';
     });
     document.dispatchEvent(new CustomEvent('ah:lang-changed', { detail: next }));
   }
