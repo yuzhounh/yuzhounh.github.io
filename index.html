@@ -117,11 +117,6 @@
             gap: 16px;
         }
 
-        .header-text {
-            flex: 1;
-            min-width: 0;
-        }
-
         .header-actions {
             display: flex;
             align-items: center;
@@ -138,10 +133,31 @@
         }
 
         .header-subtitle {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 33px;
             margin: 4px 0 0;
             font-size: 0.9rem;
             color: var(--color-text-muted);
             font-weight: 500;
+            overflow-wrap: anywhere;
+            overflow: clip;
+        }
+
+        /* Keep the divider in the gap so it falls outside the row when email wraps. */
+        .header-email {
+            position: relative;
+        }
+
+        .header-email::before {
+            content: "";
+            position: absolute;
+            left: -17px;
+            top: calc(50% - 0.5em);
+            height: 1em;
+            width: 1px;
+            background: var(--color-border);
         }
 
         .theme-toggle {
@@ -376,7 +392,7 @@
         .tabs {
             display: flex;
             gap: 4px;
-            margin: 24px 32px 0;
+            margin: 20px 32px 0;
             padding: 4px;
             background: var(--color-border-light);
             border-radius: var(--radius-md);
@@ -418,10 +434,7 @@
             border-color: #3b82f6;
         }
         [data-theme="dark"] .social-links a:hover,
-        [data-theme="dark"] .vibe-item:hover,
-        [data-theme="dark"] .publication-item:hover,
-        [data-theme="dark"] .patent-item:hover,
-        [data-theme="dark"] .student-card:hover {
+        [data-theme="dark"] .vibe-item:hover {
             border-color: #2e436d;
         }
 
@@ -470,43 +483,88 @@
             letter-spacing: -0.01em;
         }
 
+        /* Academic panels share the page theme, without changing Vibes. */
+        :is(#tab-home, #tab-publications) h2 {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding: 0;
+            border: 0;
+            font-size: 1.25rem;
+            line-height: 1.4;
+        }
+
+        :is(#tab-home, #tab-publications) h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        :is(#tab-home, #tab-publications) :is(a, button):focus-visible {
+            outline: 2px solid var(--color-accent-hover);
+            outline-offset: 3px;
+        }
+
         /* Profile */
+        @media (min-width: 769px) {
+            #tab-home {
+                padding-top: 22px;
+            }
+
+            .profile-info {
+                margin-bottom: 28px;
+            }
+        }
+
         .profile-info p {
-            margin: 0 0 10px;
+            margin: 0;
             color: var(--color-text-muted);
-            font-size: 0.95rem;
+            font-size: 1rem;
+            font-weight: 500;
+            overflow-wrap: anywhere;
         }
 
         .profile-info p strong {
+            font-weight: inherit;
+        }
+
+        .profile-info p span {
             color: var(--color-text);
+            text-wrap: pretty;
         }
 
         .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
             margin-top: 16px;
         }
 
         .social-links a {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 14px;
-            background: var(--color-item-bg);
-            border: 1px solid var(--color-item-border);
-            border-radius: 999px;
+            justify-content: center;
+            min-height: 40px;
+            gap: 8px;
+            padding: 6px 8px;
+            text-align: center;
+            overflow-wrap: anywhere;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
             text-decoration: none;
             font-weight: 500;
-            font-size: 0.85rem;
+            font-size: 0.875rem;
             color: var(--color-text);
-            transition: all var(--transition);
+            transition: background var(--transition), color var(--transition), border-color var(--transition);
         }
 
         .social-links a:hover {
-            background: var(--color-item-hover);
+            background: var(--color-accent-soft);
             border-color: #dbeafe;
-            color: var(--color-accent);
+            color: var(--color-accent-hover);
         }
 
         .social-links a[href*="scholar.google"] i { color: #4285f4; }
@@ -518,60 +576,75 @@
         /* Experience timeline */
         .experience-item {
             position: relative;
-            padding: 0 0 20px 24px;
-            border-left: 2px solid var(--color-border);
+            padding: 0 0 18px 22px;
+            line-height: 1.55;
+            overflow-wrap: break-word;
         }
 
         .experience-item:last-child {
             padding-bottom: 0;
         }
 
+        .experience-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            inset: 0.75rem auto -0.75rem 5px;
+            width: 1px;
+            background: var(--color-border);
+        }
+
         .experience-item::before {
             content: "";
             position: absolute;
-            left: -6px;
-            top: 6px;
-            width: 10px;
-            height: 10px;
-            background: var(--color-accent);
+            z-index: 1;
+            left: 0;
+            top: calc(0.75rem - 5.5px);
+            width: 11px;
+            height: 11px;
+            background: var(--color-surface);
             border-radius: 50%;
-            border: 2px solid var(--color-surface);
+            border: 2px solid var(--color-text-muted);
+        }
+
+        h2 + .experience-item::before {
+            background: var(--color-accent);
+            border-color: var(--color-accent);
         }
 
         .experience-title {
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            font-variant-numeric: tabular-nums;
             color: var(--color-text);
-            margin-bottom: 2px;
+            margin-bottom: 3px;
+            text-wrap: pretty;
         }
 
         .experience-institution {
             color: var(--color-text-muted);
-            font-size: 0.9rem;
+            font-size: 0.9375rem;
+            text-wrap: pretty;
         }
 
         /* Students list */
         .students-list {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 32px;
         }
 
         .student-card {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 18px;
-            background: var(--color-item-bg);
-            border: 1px solid var(--color-item-border);
-            border-radius: var(--radius-sm);
-            transition: background var(--transition), border-color var(--transition);
+            align-items: baseline;
+            gap: 2px 12px;
+            padding-bottom: 12px;
         }
 
-        .student-card:hover {
-            background: var(--color-item-hover);
-            border-color: #dbeafe;
+        .student-card:nth-child(n+3) {
+            border-top: 1px solid var(--color-border);
+            padding-top: 12px;
         }
 
         .student-details {
@@ -581,7 +654,8 @@
         }
 
         .student-email {
-            font-size: 0.85rem;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
             overflow-wrap: anywhere;
         }
 
@@ -592,80 +666,113 @@
         }
 
         .student-period {
-            font-size: 0.85rem;
-            color: var(--color-text-light);
-            white-space: nowrap;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            font-variant-numeric: tabular-nums;
         }
 
         /* Publications */
-        .year-header {
-            font-weight: 700;
-            font-size: 0.85rem;
-            color: var(--color-accent);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin: 24px 0 12px;
+        .publication-list {
+            display: grid;
+            grid-template-columns: 4.5rem minmax(0, 1fr);
+            align-items: baseline;
         }
 
-        .year-header:first-of-type {
-            margin-top: 0;
+        .publication-list h2 {
+            grid-column: 1 / -1;
+        }
+
+        .year-header {
+            grid-column: 1;
+            font-weight: 700;
+            font-size: 1.0625rem;
+            font-variant-numeric: tabular-nums;
+            color: var(--color-accent-hover);
+            margin: 0;
+        }
+
+        .year-header + :is(.publication-item, .patent-item) {
+            padding-top: 0;
+        }
+
+        :is(.publication-item, .patent-item) + .year-header {
+            padding-top: 8px;
         }
 
         .publication-item,
         .patent-item {
-            padding: 14px 16px;
-            margin-bottom: 10px;
-            background: var(--color-item-bg);
-            border: 1px solid var(--color-item-border);
-            border-radius: var(--radius-sm);
-            border-left: 3px solid transparent;
-            transition: background var(--transition), border-color var(--transition);
+            grid-column: 2;
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 8px;
+            padding-block: 18px;
+            min-width: 0;
+            overflow-wrap: break-word;
         }
 
-        .publication-item:hover,
-        .patent-item:hover {
-            border-color: #dbeafe;
-            border-left-color: var(--color-accent);
-            background: var(--color-item-hover);
+        :is(.publication-item, .patent-item):not(:last-child) {
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        :is(.publication-item, .patent-item):last-child {
+            padding-bottom: 0;
+        }
+
+        /* Bibliographic fields take full rows. Only resource buttons share a line. */
+        :is(.publication-item, .patent-item) > div {
+            flex: 0 0 100%;
+            min-width: 0;
+        }
+
+        :is(.publication-item, .patent-item) > .resource-link-inline {
+            flex: none;
+            margin: 8px 0 0;
         }
 
         .publication-title,
         .patent-title {
             font-weight: 600;
-            font-size: 0.93rem;
-            line-height: 1.45;
-            margin-bottom: 4px;
+            font-size: 1.0625rem;
+            line-height: 1.5;
+            margin-bottom: 5px;
+            text-wrap: pretty;
         }
 
         .publication-title a,
         .patent-title a {
             color: var(--color-text);
             text-decoration: none;
+            overflow-wrap: anywhere;
         }
 
-        .publication-title a:hover,
-        .patent-title a:hover {
-            color: var(--color-accent);
+        :is(.publication-title, .patent-title) a:is(:hover, :focus-visible) {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
         }
 
         .publication-authors,
         .patent-inventors {
             color: var(--color-text-muted);
-            font-size: 0.88rem;
-            margin-bottom: 2px;
+            font-size: 0.9375rem;
+            line-height: 1.55;
+            margin-bottom: 3px;
         }
 
-        .publication-venue {
-            font-style: normal;
-            color: var(--color-text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 6px;
+        .publication-venue,
+        .patent-info {
+            color: var(--color-text);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 3px;
         }
 
-        .publication-doi {
+        .publication-doi,
+        .publication-dates {
             color: var(--color-text-muted);
-            font-size: 0.8rem;
-            margin-bottom: 6px;
+            font-size: 0.84375rem;
+            line-height: 1.55;
+            margin-bottom: 3px;
             overflow-wrap: anywhere;
         }
 
@@ -688,28 +795,14 @@
             cursor: pointer;
         }
 
-        .patent-info {
-            font-style: normal;
-            color: var(--color-text-muted);
-            font-size: 0.85rem;
-            margin-bottom: 6px;
-        }
-
         .publication-dates {
             display: flex;
             flex-wrap: wrap;
-            column-gap: 12px;
-            row-gap: 2px;
-            color: #6b7280;
-            font-size: 0.8rem;
-            margin-bottom: 6px;
+            gap: 2px 16px;
+            font-variant-numeric: tabular-nums;
         }
 
-        [data-theme="dark"] .publication-dates {
-            color: #8b9aae;
-        }
-
-        .publication-dates span {
+        .publication-dates time {
             white-space: nowrap;
         }
 
@@ -738,7 +831,7 @@
         /* Vibes */
         .vibe-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
             margin-bottom: 8px;
         }
@@ -749,9 +842,19 @@
             border: 1px solid var(--color-item-border);
             border-radius: var(--radius-md);
             transition: background var(--transition), border-color var(--transition);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto 1fr auto;
+            row-gap: 10px;
+            min-width: 0;
+        }
+
+        /* Align the header, description and actions across each pair of cards. */
+        @supports (grid-template-rows: subgrid) {
+            .vibe-item {
+                grid-row: span 3;
+                grid-template-rows: subgrid;
+            }
         }
 
         .vibe-item:hover {
@@ -775,8 +878,7 @@
         .vibe-header {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 8px;
+            gap: 10px;
         }
 
         .vibe-icon {
@@ -808,6 +910,15 @@
             display: none;
         }
 
+        /* Pass the page theme to the embedded Day Garden SVG. */
+        .vibe-item[data-repo="day-garden"] .vibe-icon-img {
+            color-scheme: only light;
+        }
+
+        [data-theme="dark"] .vibe-item[data-repo="day-garden"] .vibe-icon-img {
+            color-scheme: only dark;
+        }
+
         .vibe-icon.has-img {
             background: transparent;
             border-color: transparent;
@@ -829,14 +940,15 @@
         .vibe-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: auto;
-            padding-top: 12px;
+            align-content: start;
+            gap: 8px;
+            padding-top: 4px;
         }
 
         .vibe-links .resource-link-inline {
-            box-sizing: border-box;
+            flex: none;
             width: 64px;
+            margin: 0;
             padding-inline: 4px;
             text-align: center;
             white-space: nowrap;
@@ -852,11 +964,13 @@
 
         .vibe-title {
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.0625rem;
             color: var(--color-text);
             margin: 0;
             min-width: 0;
-            line-height: 1.3;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
         }
 
         .vibe-title a {
@@ -866,16 +980,34 @@
             transition: color var(--transition);
         }
 
-        .vibe-title a:hover {
-            color: var(--color-accent);
+        .vibe-title a:hover,
+        .vibe-title a:focus-visible {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+            text-underline-offset: 0.16em;
+        }
+
+        .vibe-item a:focus-visible {
+            outline: 2px solid var(--color-accent-hover);
+            outline-offset: 2px;
         }
 
         .vibe-subtitle {
             color: var(--color-text-muted);
-            font-size: 0.9rem;
-            margin: 0;
-            flex: 1;
-            line-height: 1.5;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-wrap: break-word;
+            text-wrap: pretty;
+        }
+
+        @media (max-width: 480px) {
+            .vibe-item {
+                padding: 14px;
+            }
+
+            .vibe-title {
+                font-size: 1rem;
+            }
         }
 
         /* Footer */
@@ -903,6 +1035,8 @@
             }
 
             .header-subtitle {
+                flex-direction: column;
+                align-items: flex-start;
                 font-size: 0.82rem;
                 line-height: 1.4;
             }
@@ -923,32 +1057,60 @@
                 padding: 18px 18px 24px;
             }
 
+            :is(#tab-home, #tab-publications) section:not(:last-child) {
+                margin-bottom: 28px;
+            }
+
+            :is(#tab-home, #tab-publications) h2 {
+                font-size: 1.125rem;
+                gap: 12px;
+                margin-bottom: 14px;
+            }
+
+            .profile-info p span {
+                display: block;
+                margin-top: 3px;
+            }
+
             .social-links {
-                justify-content: center;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .students-list {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .vibe-grid {
-                grid-template-columns: 1fr;
+            .student-card:nth-child(2) {
+                border-top: 1px solid var(--color-border);
+                padding-top: 12px;
             }
 
-            .student-card {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
+            .publication-list {
+                display: block;
+            }
+
+            .year-header {
+                font-size: 1rem;
+                margin-bottom: 6px;
+            }
+
+            :is(.publication-item, .patent-item) + .year-header {
+                padding-top: 18px;
             }
 
             .publication-item,
             .patent-item {
-                padding: 12px 14px;
+                padding-block: 16px;
             }
 
+            .experience-title,
             .publication-title,
             .patent-title {
-                font-size: 0.9rem;
+                font-size: 1rem;
+            }
+
+            .vibe-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -973,13 +1135,32 @@
                 padding: 16px 14px 20px;
             }
 
-            .social-links {
-                flex-direction: column;
-                align-items: stretch;
+            .social-links a {
+                gap: 6px;
+                padding-inline: 4px;
             }
 
-            .social-links a {
-                justify-content: center;
+            .experience-item {
+                padding-left: 18px;
+            }
+
+            .student-card {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) fit-content(62%);
+                overflow-wrap: anywhere;
+            }
+
+            .student-details {
+                display: contents;
+            }
+
+            .student-period {
+                grid-area: 1 / 2;
+                text-align: right;
+            }
+
+            .student-email {
+                grid-column: 1 / -1;
             }
         }
     </style>
@@ -1014,14 +1195,9 @@
         <div class="container">
             <div class="main-header">
                 <div class="header-top">
-                    <div class="header-text">
-                        <h1>Jing Wang</h1>
-                        <p class="header-subtitle" data-zh="副教授 · 信阳师范大学">Associate Professor · Xinyang Normal University</p>
-                    </div>
+                    <h1>Jing Wang</h1>
                     <div class="header-actions">
-                        <button type="button" class="lang-toggle-btn" id="lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">
-                            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M8 2v3m3.5 0Q10 13 2 17M4 8q2 4 6 6M12 21l5-13 5 13m-8-5h6"/></svg>
-                        </button>
+                        <button type="button" class="lang-toggle-btn" id="lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">中</button>
                         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
                             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="theme-moon" d="M20.8 14.1A9 9 0 0 1 9.9 3.2 9 9 0 1 0 20.8 14.1Z"/><g class="theme-sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
                         </button>
@@ -1032,6 +1208,10 @@
                         </button>
                     </div>
                 </div>
+                <p class="header-subtitle">
+                    <span data-zh="副教授 · 信阳师范大学">Associate Professor · Xinyang Normal University</span>
+                    <span class="header-email"><i class="fas fa-envelope" aria-hidden="true"></i> wangjing@xynu.edu.cn</span>
+                </p>
             </div>
 
             <div class="tabs" id="tabs" role="tablist" aria-label="Homepage sections">
@@ -1041,17 +1221,13 @@
             </div>
 
             <div id="tab-home" class="tab-content active" role="tabpanel" aria-labelledby="nav-home">
-                <section>
-                    <h2>Basic Information</h2>
-                    <div class="profile-info">
-                            <p><strong>Research Interests:</strong> <span data-zh="帕金森病、神经影像学、机器学习">Parkinson's Disease, Neuroimaging, Machine Learning</span></p>
-                            <p><strong><i class="fas fa-envelope"></i> Email:</strong> wangjing@xynu.edu.cn</p>
-                            <div class="social-links">
-                                <a href="http://cit.xynu.edu.cn/info/1009/2902.htm" target="_blank"><i class="fas fa-university"></i> XYNU</a>
-                                <a href="https://orcid.org/0000-0002-3286-073X" target="_blank"><i class="fab fa-orcid"></i> ORCID</a>
-                                <a href="https://github.com/yuzhounh" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                                <a href="https://scholar.google.com/citations?user=iGfueaYAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-                            </div>
+                <section class="profile-info">
+                    <p><strong>Research Interests:</strong> <span data-zh="帕金森病、神经影像学、机器学习">Parkinson's Disease, Neuroimaging, Machine Learning</span></p>
+                    <div class="social-links">
+                        <a href="http://cit.xynu.edu.cn/info/1009/2902.htm" target="_blank"><i class="fas fa-university"></i> XYNU</a>
+                        <a href="https://orcid.org/0000-0002-3286-073X" target="_blank"><i class="fab fa-orcid"></i> ORCID</a>
+                        <a href="https://github.com/yuzhounh" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                        <a href="https://scholar.google.com/citations?user=iGfueaYAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
                     </div>
                 </section>
 
@@ -1129,10 +1305,10 @@
             </div>
 
             <div id="tab-publications" class="tab-content" role="tabpanel" aria-labelledby="nav-publications">
-                <section>
+                <section class="publication-list">
                     <h2>Publications</h2>
 
-                    <div class="year-header">2027</div>
+                    <h3 class="year-header">2027</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/pii/S0925492726002763" target="_blank">Dynamic fusion of multi-pattern brain connectivity and community structures for multi-class classification of normal cognition, mild cognitive impairment, and Alzheimer’s disease</a></div>
                         <div class="publication-authors">Zhanbo Wu, Hongfang Han, Huiyang Wang, Lingyu Gu, Xingliang Xiong, Jing Wang, Wanjun Yu, Songwen Pei</div>
@@ -1157,7 +1333,7 @@
                         </script>
                     </div>
 
-                    <div class="year-header">2026</div>
+                    <h3 class="year-header">2026</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.medrxiv.org/content/10.64898/2026.12.26.26371495v1" target="_blank">A reusable workflow for preprocessing PPMI clinical data and its impact on prediction and longitudinal analysis</a></div>
                         <div class="publication-authors">Jing Wang, Pengwei Wang, Yanfang Chen, Kunpeng Xia</div>
@@ -1207,7 +1383,7 @@
                         <a href="https://www.medrxiv.org/content/medrxiv/early/2026/12/01/2026.11.30.26369257/DC1/embed/media-1.pdf" class="resource-link-inline supplementary-resource" target="_blank">Supplementary materials</a>
                     </div>
 
-                    <div class="year-header">2025</div>
+                    <h3 class="year-header">2025</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1687925/full" target="_blank">Diagnostic classification of mild cognitive impairment in Parkinson's disease using subject-level stratified machine-learning analysis</a></div>
                         <div class="publication-authors">Jing Wang, Yanfang Chen, Xiao Xie, Pengwei Wang, Hang Hu, Hongfang Han, Lihan Wang, Li Zhang</div>
@@ -1331,7 +1507,7 @@
                         </script>
                     </div>
 
-                    <div class="year-header">2024</div>
+                    <h3 class="year-header">2024</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.iaeng.org/IJCS/issues_v51/issue_2/IJCS_51_2_05.pdf" target="_blank">Generalized Representation-based Classification by Lp-norm for Face Recognition</a></div>
                         <div class="publication-authors">Jing Wang, Xiao Xie, Li Zhang, Xusheng Chen, Hongzhou Yue, Huaping Guo</div>
@@ -1357,7 +1533,7 @@
                         <a href="https://github.com/yuzhounh/GRC" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
 
-                    <div class="year-header">2023</div>
+                    <h3 class="year-header">2023</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://link.springer.com/chapter/10.1007/978-981-99-1642-9_30" target="_blank">Causal Connectivity Transition from Action Observation to Mentalizing Network for Understanding Other's Action Intention</a></div>
                         <div class="publication-authors">Li Zhang, Jing Wang, Yanmei Zhu</div>
@@ -1386,7 +1562,7 @@
                         </script>
                     </div>
 
-                    <div class="year-header">2022</div>
+                    <h3 class="year-header">2022</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.mdpi.com/2076-3417/12/24/12913" target="_blank">Fusion of bilateral 2DPCA information for image reconstruction and recognition</a></div>
                         <div class="publication-authors">Jing Wang, Mengli Zhao, Xiao Xie, Li Zhang, Wenbo Zhu</div>
@@ -1507,7 +1683,7 @@
                         </script>
                     </div>
 
-                    <div class="year-header">2021</div>
+                    <h3 class="year-header">2021</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://ieeexplore.ieee.org/document/9642176" target="_blank">Robot manipulator control via solving four-layered time-variant equations including linear, nonlinear equalities and inequalities</a></div>
                         <div class="publication-authors">Xinhui Zhu, Li Zhang, Yang Shi, Jing Wang, Jian Li</div>
@@ -1579,7 +1755,7 @@
                         </script>
                     </div>
 
-                    <div class="year-header">2020</div>
+                    <h3 class="year-header">2020</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.25035" target="_blank">EEG source‐space synchrostate transitions and Markov modeling in the math‐gifted brain during a long‐chain reasoning task</a></div>
                         <div class="publication-authors">Li Zhang, John Q. Gan, Yanmei Zhu, Jing Wang, Haixian Wang</div>
@@ -1605,7 +1781,7 @@
                         </script>
                     </div>
 
-                    <div class="year-header">2018</div>
+                    <h3 class="year-header">2018</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0KdB90htsp7xa-qt7gVjvHEsTrKiROyBFSgIRa30NfWdkc5C8lrrdE-2QjLiTxE7--b2lG5qfA4gj1niTIqE7e1xuMI-Va6xhuqemJcemQ3AaZVbM2xuf3ZoN2j2s8mUhYo_ia6_jrJA6v0YUgZXB0ttHQUQC_EjTj7uZhFap6MSJ-iNhV0nF0e&uniplatform=NZKPT&language=CHS" target="_blank">基于静息态fMRI中超体素的全脑分割研究</a></div>
                         <div class="publication-authors">Jing Wang</div>
@@ -1651,7 +1827,7 @@
                         <a href="https://www.frontiersin.org/api/v4/articles/343198/file/Data_Sheet_1.PDF/343198_supplementary-materials_datasheets_1_pdf/1" class="resource-link-inline supplementary-resource" target="_blank">Supplementary Materials</a>
                     </div>
 
-                    <div class="year-header">2016</div>
+                    <h3 class="year-header">2016</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00659/full" target="_blank">A supervoxel-based method for groupwise whole brain parcellation with resting-state fMRI data</a></div>
                         <div class="publication-authors">Jing Wang, Haixian Wang</div>
@@ -1730,7 +1906,7 @@
                         <a href="https://github.com/yuzhounh/G2DPCA" class="resource-link-inline primary-resource" target="_blank">Code</a>
                     </div>
 
-                    <div class="year-header">2014</div>
+                    <h3 class="year-header">2014</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/abs/pii/S1746809412001334" target="_blank">L1-norm based discriminative spatial pattern for single-trial EEG classification</a></div>
                         <div class="publication-authors">Qin Tang, Jing Wang, Haixian Wang</div>
@@ -1755,7 +1931,7 @@
                         </script>
                     </div>
 
-                    <div class="year-header">2013</div>
+                    <h3 class="year-header">2013</h3>
                     <div class="publication-item">
                         <div class="publication-title" lang="en"><a href="https://www.sciencedirect.com/science/article/pii/S0893608013001640" target="_blank">2DPCA with L1-norm for simultaneously robust and sparse modelling</a></div>
                         <div class="publication-authors">Haixian Wang, Jing Wang</div>
@@ -1783,14 +1959,23 @@
 
                 </section>
 
-                <section>
+                <section class="publication-list">
                     <h2>Patents</h2>
 
+                    <h3 class="year-header">2023</h3>
                     <div class="patent-item">
                         <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0KZSr1UdG5GDxIcBZhxsqsQkR469q25B0gm-Vw1nOu2ADhqPGnyyBixjVtqAG7xBi7EC18MTSuuoPLHDD1Bwu4ocSy7iRQJPHcLp5MMGKJBR27s_lqsNLNkTTOsiIl9u-HMxqkgjdEphH7hL1hVWb_SDfqRBMuC0UJi2Rkj1wTs1A==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于鲁棒稀疏平滑主成分分析的人脸识别和重建方法及系统</a></div>
                         <div class="patent-inventors">Jing Wang, Xiao Xie, Li Zhang</div>
                         <div class="patent-info">China: CN116052243A, 2023-05-02. (in Chinese)</div>
                         <a href="PDF/wang2023patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
+                    </div>
+
+                    <h3 class="year-header">2022</h3>
+                    <div class="patent-item">
+                        <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0L2rZ6xxYqtHnghWgR3aXebIDwMyFPW3o68-bwpMfusa_rZcSrskLAQwHXE4wIMhYCugy6hinLUIf75jC08gVIPTZLwR2w6TjKuce7HTnztiVUzm7NZ9WhNKcLOcK1sKYGQUyCVyhBGyYKJWGAcQcEHJbVBKjppLsu0ntjSvAx1uA==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于广义表示的人脸图像分类方法</a></div>
+                        <div class="patent-inventors">Jing Wang, Bao Zhang, Jian Li, Hejun Xuan, Yange Sun, Huaping Guo</div>
+                        <div class="patent-info">China: CN111931595B, 2022-05-24. (in Chinese)</div>
+                        <a href="PDF/wang2022patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
 
                     <div class="patent-item">
@@ -1800,13 +1985,7 @@
                         <a href="PDF/li2022patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
                     </div>
 
-                    <div class="patent-item">
-                        <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0L2rZ6xxYqtHnghWgR3aXebIDwMyFPW3o68-bwpMfusa_rZcSrskLAQwHXE4wIMhYCugy6hinLUIf75jC08gVIPTZLwR2w6TjKuce7HTnztiVUzm7NZ9WhNKcLOcK1sKYGQUyCVyhBGyYKJWGAcQcEHJbVBKjppLsu0ntjSvAx1uA==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于广义表示的人脸图像分类方法</a></div>
-                        <div class="patent-inventors">Jing Wang, Bao Zhang, Jian Li, Hejun Xuan, Yange Sun, Huaping Guo</div>
-                        <div class="patent-info">China: CN111931595B, 2022-05-24. (in Chinese)</div>
-                        <a href="PDF/wang2022patent.pdf" class="resource-link-inline" target="_blank">PDF</a>
-                    </div>
-
+                    <h3 class="year-header">2017</h3>
                     <div class="patent-item">
                         <div class="patent-title" lang="zh-CN"><a href="https://kns.cnki.net/kcms2/article/abstract?v=uFh1Y7sXU0LTvcae2EYR--f3PQNYyrJlfQaFMdnahkg-S4OsuVh62SCm5HrQ066cK_Xl2S54TId2KCo7spgJeFZnEavcHvN2GWGxaMzotfwEbd7Bs5JAtPSxm6_kpXwdAxbIev1zx6qRQ299jtSVtkt3ya6MGA4I-oK2W7DOUrTzl-o9hUdX7Q==&uniplatform=NZKPT&language=CHS" target="_blank">一种基于直接双侧二维主成分分析的图像识别和图像重建方法</a></div>
                         <div class="patent-inventors">Haixian Wang, Jing Wang</div>
@@ -2125,9 +2304,7 @@
         <div class="drawer-footer">
             <div class="drawer-theme-row">
                 <span class="drawer-theme-label">Language</span>
-                <button type="button" class="lang-toggle-btn" id="drawer-lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">
-                    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12M8 2v3m3.5 0Q10 13 2 17M4 8q2 4 6 6M12 21l5-13 5 13m-8-5h6"/></svg>
-                </button>
+                <button type="button" class="lang-toggle-btn" id="drawer-lang-toggle" lang="zh-CN" aria-label="切换为简体中文" title="切换为简体中文">中</button>
             </div>
             <div class="drawer-theme-row">
                 <span class="drawer-theme-label">Theme</span>
@@ -2501,6 +2678,6 @@
         if (document.getElementById('tab-vibes').classList.contains('active')) loadVibeIconsOnce();
     })();
     </script>
-    <script src="i18n.js?v=20261228-1"></script>
+    <script src="i18n.js?v=20261229-1"></script>
 </body>
 </html>

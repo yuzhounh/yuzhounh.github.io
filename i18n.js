@@ -8,9 +8,7 @@
     'Homepage': '个人主页',
     'Publications': '发表论文',
     'Vibes': '软件作品',
-    'Basic Information': '基本信息',
     'Research Interests:': '研究方向：',
-    'Email:': '邮箱：',
     'XYNU': '校内主页',
     'Google Scholar': '谷歌学术',
     'Education and Work Experience': '教育与工作经历',
@@ -85,6 +83,7 @@
       });
     });
     buttons.forEach(button => {
+      button.textContent = zh ? 'EN' : '中';
       button.lang = zh ? 'en' : 'zh-CN';
       button.title = zh ? 'Switch to English (EN)' : '切换为简体中文';
       button.setAttribute('aria-label', button.title);
